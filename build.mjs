@@ -10,12 +10,12 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 // sus enlaces y metadatos antes de actualizar la huella correspondiente.
 const reviewed = {
   'carolina.jpg': '876a55f4d83010136c91a3eb6a9942cd67790e956240009c109850354dbccafe',
-  'Carolina-Klein-CV.pdf': '4d225c0a5ffcbfd3d2d54de1de63a84ef67bdfb7e2d6a8c1739f9113eb278773',
-  'Carolina-Klein-Portfolio.pdf': 'bc10c78f114f4ab9a089bd77a4d04b52e639c79a1ceeddedf87b2b8b74ed0e05'
+  'Carolina-Klein-CV.pdf': 'd53e04c12dbeb3539ea6d337edbf37823a9f51433494ab8fddecb6dcdc4bfaa0',
+  'Carolina-Klein-Portfolio.pdf': 'eb0980762a77638e61ac99b0537595530aeeb43afbc46f33845adc6f1c8ac0a4'
 };
 const photos = 'aves bolsa estrellas gro interior open papel pendulo rhizoma riva rostros tekne tela'.split(' ').map(n => n+'.jpg');
 const files = new Map();
-for (const name of ['index.html','404.html','flor.svg','estilo.css','fuentes.css','LICENCIAS-FUENTES.txt','_headers',...photos,...Object.keys(reviewed)]) {
+for (const name of ['index.html','404.html','marca.svg','flor.svg','estilo.css','fuentes.css','portfolio.js','LICENCIAS-FUENTES.txt','_headers',...photos,...Object.keys(reviewed)]) {
   assert(lstatSync(name).isFile(), name);
   const data = readFileSync(name);
   if (reviewed[name]) {
@@ -24,13 +24,14 @@ for (const name of ['index.html','404.html','flor.svg','estilo.css','fuentes.css
   files.set(name,data);
 }
 
-// Separar el script para que la política del sitio permita solo scripts propios.
+// La portada y las fichas ya están en HTML. El script local solo agrega interacción.
 const html = files.get('index.html').toString();
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-assert.equal(scripts.length,1);
-new Script(scripts[0][1]);
-files.set('portfolio.js', Buffer.from(scripts[0][1]));
-files.set('index.html', Buffer.from(html.replace(scripts[0][0], '<script src="portfolio.js" defer></script>')));
+assert.deepEqual(html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi), ['<script src="portfolio.js" defer></script>']);
+new Script(files.get('portfolio.js').toString(), {filename:'portfolio.js'});
+assert(html.includes('action="/api/ticket"'));
+assert.equal((html.match(/class="work"/g) || []).length, 9);
+assert.equal((html.match(/<template>/g) || []).length, 9);
+assert.equal((html.match(/class="frame f/g) || []).length, 5);
 
 // Entregar los mismos WOFF2 por separado para que se descarguen en paralelo
 // y el navegador pueda reutilizarlos sin bloquear la hoja de estilos.
@@ -56,7 +57,13 @@ files.set('index.html',Buffer.from(files.get('index.html').toString().replace(
 
 for (const name of ['index.html','404.html']) {
   const text = files.get(name).toString();
-  const ids = new Set([...text.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+  const labels = [...text.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  const ids = new Set(labels);
+  assert.equal(ids.size, labels.length, 'Identificadores duplicados en '+name);
+  assert(!/<style\b|\s(?:on\w+|style)\s*=/i.test(text), 'Estilo o evento en línea en '+name);
+  for (const [,id] of text.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) {
+    assert(ids.has(id), 'Referencia de accesibilidad sin destino: '+id);
+  }
   for (const [,url] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (url === '/' || url === 'mailto:carolinaa.klein@gmail.com') continue;
     assert(url.startsWith('#') ? ids.has(url.slice(1)) : files.has(url.replace(/^\//,'')), 'Revisar enlace: '+url);

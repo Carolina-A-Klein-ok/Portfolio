@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffc9df">
+  <meta name="theme-color" content="#0d0d0e">
   <title>Carolina Klein — Diseño gráfico e ilustración</title>
   <meta name="description" content="Diseño editorial, ilustración, identidad visual y campañas digitales por Carolina Agustina Klein, diseñadora gráfica y docente en la provincia de Córdoba, Argentina.">
   <meta name="author" content="Carolina Agustina Klein">
@@ -11,55 +11,46 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Carolina Klein — Diseño gráfico e ilustración">
   <meta property="og:description" content="Libros ilustrados, identidad visual y campañas digitales. Conocé los proyectos y la trayectoria de Carolina Klein.">
-  <link rel="icon" href="flor.svg">
-  <link rel="preload" as="image" href="carolina.jpg" fetchpriority="high">
+  <link rel="icon" href="marca.svg">
+  <link rel="preload" as="image" href="estrellas.jpg" fetchpriority="high">
   <link rel="stylesheet" href="fuentes.css">
   <link rel="stylesheet" href="estilo.css">
+  <script src="portfolio.js" defer></script>
 </head>
-<body id="inicio">
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
-  <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
-</svg>
-<a href="#proyectos" class="skip">Ir a proyectos</a>
-<div class="pink">
-  <header class="wrap">
-    <a href="#inicio" class="logo" aria-label="Carolina Klein, inicio"><img class="flower" src="flor.svg" alt="">klein</a>
-    <nav id="nav" aria-label="Principal">
-      <a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a href="#trayectoria">Trayectoria</a>
-    </nav>
-    <a class="pill outline" href="#contacto">Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación"><span></span><span></span></button>
-  </header>
-</div>
+<body class="sala" id="inicio">
+<a class="skip" href="#proyectos">Ir a proyectos</a>
+<header>
+  <a href="#inicio" class="brand" aria-label="Carolina Klein, inicio"><svg class="bloom" viewBox="-50 -50 100 100" aria-hidden="true"><ellipse rx="9" ry="25" cy="-24" transform="rotate(0)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(30)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(60)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(90)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(120)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(150)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(180)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(210)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(240)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(270)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(300)"/><ellipse rx="9" ry="25" cy="-24" transform="rotate(330)"/><circle r="8"/></svg><span>CK</span></a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a href="#trayectoria">Trayectoria</a>
+  </nav>
+  <a class="topcta" href="#contacto">Pedir presupuesto <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></a>
+  <button id="toggle" aria-controls="menu" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+</header>
 <main>
-  <section class="pink" aria-labelledby="nombre">
-    <div class="hero wrap">
-      <div class="intro">
-        <h1 id="nombre">Carolina <br><i>Klein<svg viewBox="0 0 330 42" aria-hidden="true"><path d="M5 33Q148 -3 325 13Q214 13 84 38"/></svg></i></h1>
-        <p>Diseñadora gráfica e ilustradora.<br>Magíster en Comunicación Transmedia.</p>
-        <div class="actions"><a href="#proyectos" class="pill solid">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="download" href="Carolina-Klein-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Descargar CV</a></div>
-      </div>
-      <div class="art">
-        <svg class="swoop" viewBox="0 0 190 115" aria-hidden="true"><path d="M6 98C72 116 117 34 78 35C41 36 65 119 177 14M145 15L180 10L170 43"/></svg>
-        <figure>
-          <img src="carolina.jpg" width="722" height="985" fetchpriority="high" alt="Carolina Klein con anteojos blancos">
-          <figcaption>¡Hola, soy Caro! <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 37C-18 7 12 -4 20 14C36 -12 54 12 21 37Z"/></svg></figcaption>
-          <svg class="glints" viewBox="0 0 96 101" aria-hidden="true"><path d="M45 1Q44 36 75 41Q45 44 44 81Q40 45 13 42Q42 37 45 1M79 57Q79 74 95 77Q80 78 79 99Q76 79 62 77Q77 74 79 57"/></svg>
-          <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true">
-            <path fill="#ffdf54" stroke="currentColor" stroke-width="2" d="M110.00 60.00Q125.71 73.07 106.19 79.13Q115.71 97.22 95.36 95.36Q97.22 115.71 79.13 106.19Q73.07 125.71 60.00 110.00Q46.93 125.71 40.87 106.19Q22.78 115.71 24.64 95.36Q4.29 97.22 13.81 79.13Q-5.71 73.07 10.00 60.00Q-5.71 46.93 13.81 40.87Q4.29 22.78 24.64 24.64Q22.78 4.29 40.87 13.81Q46.93 -5.71 60.00 10.00Q73.07 -5.71 79.13 13.81Q97.22 4.29 95.36 24.64Q115.71 22.78 106.19 40.87Q125.71 46.93 110.00 60.00Z"/>
-            <ellipse cx="46" cy="48" rx="5" ry="12"/><ellipse cx="74" cy="48" rx="5" ry="12"/>
-            <path d="M29 65C38 94 81 97 91 65M26 66l7-3m54 0 7 3" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
-          </svg>
-        </figure>
+  <section class="hero" aria-label="Galería de proyectos" aria-roledescription="carrusel">
+    <h1><i>Carolina</i> Klein<span>.</span></h1>
+    <div class="galleryInfo micro"><span>Diseño gráfico</span><svg class="star" viewBox="-48 -48 96 96" aria-hidden="true"><path transform="rotate(0)" d="M-3-46h6v92h-6z"/><path transform="rotate(22.5)" d="M-3-46h6v92h-6z"/><path transform="rotate(45)" d="M-3-46h6v92h-6z"/><path transform="rotate(67.5)" d="M-3-46h6v92h-6z"/><path transform="rotate(90)" d="M-3-46h6v92h-6z"/><path transform="rotate(112.5)" d="M-3-46h6v92h-6z"/><path transform="rotate(135)" d="M-3-46h6v92h-6z"/><path transform="rotate(157.5)" d="M-3-46h6v92h-6z"/></svg><span>Ilustración</span></div>
+    <div class="sequence">
+      <button class="frame f-2" data-k="-2" aria-label="Mostrar Riva Celulares"><img class="p8" src="riva.jpg" alt="" width="682" height="682" decoding="async"></button>
+      <button class="frame f-1" data-k="-1" aria-label="Mostrar Retratos"><img class="p2" src="tela.jpg" alt="" width="1459" height="710" decoding="async"></button>
+      <button class="frame f0" data-k="0" aria-label="Abrir El secreto de las estrellas" aria-haspopup="dialog"><img class="p0" src="estrellas.jpg" alt="" width="854" height="1120" decoding="async" fetchpriority="high"></button>
+      <button class="frame f1" data-k="1" aria-label="Mostrar Péndulo Argentina"><img class="p1" src="pendulo.jpg" alt="" width="717" height="714" decoding="async"></button>
+      <button class="frame f2" data-k="2" aria-label="Mostrar Al vuelo de los colibríes"><img class="p3" src="aves.jpg" alt="" width="762" height="973" decoding="async"></button>
+    </div>
+    <div class="caption">
+      <a class="go" href="#proyectos">Ver índice <svg aria-hidden="true" class="arrow down" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></a>
+      <button class="caption-title" aria-live="polite" aria-atomic="true" aria-haspopup="dialog"><span>El secreto de las estrellas</span><svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></button>
+      <div class="controls">
+        <button data-step="-1" aria-label="Proyecto anterior"><svg aria-hidden="true" class="arrow left" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></button>
+        <span class="position">01 / 09</span>
+        <button data-step="1" aria-label="Proyecto siguiente"><svg aria-hidden="true" class="arrow right" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></button>
       </div>
     </div>
   </section>
-  <section class="wrap projects" id="proyectos">
-    <div class="bar">
-      <h2>Proyectos <i>seleccionados</i></h2>
+  <section id="proyectos" aria-labelledby="index-title">
+    <div class="section-head">
+      <h2 id="index-title">Índice <i>de obra</i><sup>09</sup></h2>
       <div class="filters" role="group" aria-label="Filtrar proyectos">
         <button aria-pressed="true">Todos</button>
         <button aria-pressed="false">Editorial</button>
@@ -70,126 +61,126 @@
     </div>
     <p id="count" class="sr" role="status"></p>
     <div class="grid">
-      <article data-category="Editorial">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="estrellas.jpg" alt="" width="854" height="1120" decoding="async" fetchpriority="low"></span>
-          <span class="title">El secreto de las estrellas<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Editorial</span>
-        </button></h3>
-        <template>
+      <button class="work" data-id="0" data-cat="Editorial" aria-haspopup="dialog">
+        <span class="picture"><img class="p0" src="estrellas.jpg" alt="" width="854" height="1120" decoding="async" loading="lazy"></span>
+        <span class="n micro">01</span>
+        <span class="projectname">El secreto de las estrellas</span>
+        <span class="kind">Editorial</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
           <p>Diseñé e ilustré la tapa y el interior del cuento de Romina Soledad Bada. En la cubierta, las curvas del cielo guían la mirada hasta la estrella. Adentro, el azul une el texto de una página con la escena de la otra.</p><p class="note">El Concejo Deliberante declaró el libro de interés legislativo, cultural y social en 2025.</p>
           <img src="estrellas.jpg" alt="Cubierta con una niña y una estrella en un cielo azul" width="854" height="1120" decoding="async">
           <img src="interior.jpg" alt="Dos escenas del cuento abierto" width="1600" height="621" decoding="async">
         </template>
-      </article>
-      <article data-category="Identidad">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="bolsa.jpg" alt="" width="714" height="714" decoding="async" fetchpriority="low"></span>
-          <span class="title">Péndulo Argentina<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Identidad visual</span>
-        </button></h3>
-        <template>
+      <button class="work" data-id="1" data-cat="Identidad" aria-haspopup="dialog">
+        <span class="picture"><img class="p1" src="pendulo.jpg" alt="" width="717" height="714" decoding="async" loading="lazy"></span>
+        <span class="n micro">02</span>
+        <span class="projectname">Péndulo Argentina</span>
+        <span class="kind">Identidad visual</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
           <p>Dibujé un péndulo dentro de la P. Para la bolsa de tela, repetí la inicial hasta convertirla en una trama. En la tarjeta dejé que el signo apareciera una sola vez, rodeado de blanco.</p>
           <img src="bolsa.jpg" alt="Bolsa de tela estampada con la inicial de Péndulo" width="714" height="714" decoding="async">
           <img src="pendulo.jpg" alt="Tarjeta de Péndulo entre piezas de piedra" width="717" height="714" decoding="async">
         </template>
-      </article>
-      <article data-category="Ilustración">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="tela.jpg" alt="" width="1459" height="710" decoding="async" fetchpriority="low"></span>
-          <span class="title">Retratos<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Ilustración</span>
-        </button></h3>
-        <template>
-          <p>¿Cuánto de una cara se puede dejar en blanco sin perder el parecido? En estos tres retratos construí las facciones con planos de color y dejé que el papel completara las luces. Después probé cómo se leían en un libro, un afiche y una bolsa.</p>
-          <img src="tela.jpg" alt="Retratos aplicados a un libro, un afiche y una bolsa" width="1459" height="710" decoding="async">
-          <img src="rostros.jpg" alt="Serie de tres retratos en planos de color" width="1600" height="746" decoding="async">
-        </template>
-      </article>
-      <article data-category="Editorial">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="aves.jpg" alt="" width="762" height="973" decoding="async" fetchpriority="low"></span>
-          <span class="title">Al vuelo de los colibríes<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Editorial</span>
-        </button></h3>
-        <template>
+      <button class="work" data-id="3" data-cat="Editorial" aria-haspopup="dialog">
+        <span class="picture"><img class="p3" src="aves.jpg" alt="" width="762" height="973" decoding="async" loading="lazy"></span>
+        <span class="n micro">03</span>
+        <span class="projectname">Al vuelo de los colibríes</span>
+        <span class="kind">Editorial</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
           <p>Para la tapa del libro de Romina Soledad Bada dibujé dos colibríes en pleno vuelo. Incliné las alas en sentidos opuestos y dejé un pequeño espacio entre los picos para detener la escena justo antes del encuentro.</p><p class="note">Ediciones del Puente</p>
           <img src="aves.jpg" alt="Dos colibríes rojos sobre una cubierta violeta" width="762" height="973" decoding="async">
         </template>
-      </article>
-      <article data-category="Redes">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="open.jpg" alt="" width="1050" height="845" decoding="async" fetchpriority="low"></span>
-          <span class="title">OpenOn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Redes sociales</span>
-        </button></h3>
-        <template>
-          <p>Para esta consultora de recursos humanos incorporé el símbolo de encendido al nombre. Combiné fotos, palabras subrayadas y trazos a mano para presentar la nueva identidad y compartir consejos para armar un CV.</p>
-          <img src="open.jpg" alt="Identidad visual y publicaciones de OpenOn en violeta y amarillo" width="1050" height="845" decoding="async">
-        </template>
-      </article>
-      <article data-category="Identidad">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="rhizoma.jpg" alt="" width="794" height="1120" decoding="async" fetchpriority="low"></span>
-          <span class="title">Rhizoma<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Identidad visual</span>
-        </button></h3>
-        <template>
+      <button class="work" data-id="5" data-cat="Identidad" aria-haspopup="dialog">
+        <span class="picture"><img class="p5" src="papel.jpg" alt="" width="800" height="598" decoding="async" loading="lazy"></span>
+        <span class="n micro">04</span>
+        <span class="projectname">Rhizoma</span>
+        <span class="kind">Identidad visual</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
           <p>La identidad de esta consultora de recursos humanos parte de una huella. Hice que las líneas del símbolo tuvieran más peso que las letras del nombre y probé ese contraste en dos escalas, desde una tarjeta hasta la fachada.</p>
           <img src="rhizoma.jpg" alt="Marca de Rhizoma aplicada en una vidriera" width="794" height="1120" decoding="async">
           <img src="papel.jpg" alt="Tarjetas y papelería de la consultora" width="800" height="598" decoding="async">
         </template>
-      </article>
-      <article data-category="Identidad">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="tekne.jpg" alt="" width="902" height="858" decoding="async" fetchpriority="low"></span>
-          <span class="title">Tekné<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Identidad visual</span>
-        </button></h3>
-        <template>
-          <p>Para esta propuesta de servicios técnicos diseñé un símbolo de puntos conectados y lo repetí en la papelería. El amarillo ayuda a reconocer la marca a distancia, incluso en un vehículo de trabajo.</p><p class="note">Proyecto conceptual</p>
-          <img src="tekne.jpg" alt="Identidad de Tekné sobre el lateral de una camioneta" width="902" height="858" decoding="async">
-        </template>
-      </article>
-      <article data-category="Editorial">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="gro.jpg" alt="" width="1568" height="685" decoding="async" fetchpriority="low"></span>
-          <span class="title">Gropper<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Editorial</span>
-        </button></h3>
-        <template>
+      <button class="work" data-id="7" data-cat="Editorial" aria-haspopup="dialog">
+        <span class="picture"><img class="p7" src="gro.jpg" alt="" width="1568" height="685" decoding="async" loading="lazy"></span>
+        <span class="n micro">05</span>
+        <span class="projectname">Gropper</span>
+        <span class="kind">Editorial</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
           <p>Una puerta y dos diagonales forman el pasillo de la cubierta del libro de Emiliano Yaciuk. En la tapa, la luz blanca ocupa casi la mitad del espacio. En la contratapa apenas se asoma.</p><p class="note">Ediciones del Puente</p>
           <img src="gro.jpg" alt="Tapa y contratapa en blanco y negro de Gropper" width="1568" height="685" decoding="async">
         </template>
-      </article>
-      <article data-category="Redes">
-        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
-          <span class="thumb"><img loading="lazy" src="riva.jpg" alt="" width="682" height="682" decoding="async" fetchpriority="low"></span>
-          <span class="title">Riva Celulares<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
-          <span class="category">Redes sociales</span>
-        </button></h3>
-        <template>
+      <button class="work" data-id="4" data-cat="Redes" aria-haspopup="dialog">
+        <span class="picture"><img class="p4" src="open.jpg" alt="" width="1050" height="845" decoding="async" loading="lazy"></span>
+        <span class="n micro">06</span>
+        <span class="projectname">OpenOn</span>
+        <span class="kind">Redes sociales</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
+          <p>Para esta consultora de recursos humanos incorporé el símbolo de encendido al nombre. Combiné fotos, palabras subrayadas y trazos a mano para presentar la nueva identidad y compartir consejos para armar un CV.</p>
+          <img src="open.jpg" alt="Identidad visual y publicaciones de OpenOn en violeta y amarillo" width="1050" height="845" decoding="async">
+        </template>
+      <button class="work" data-id="6" data-cat="Identidad" aria-haspopup="dialog">
+        <span class="picture"><img class="p6" src="tekne.jpg" alt="" width="902" height="858" decoding="async" loading="lazy"></span>
+        <span class="n micro">07</span>
+        <span class="projectname">Tekné</span>
+        <span class="kind">Identidad visual</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
+          <p>Para esta propuesta de servicios técnicos diseñé un símbolo de puntos conectados y lo repetí en la papelería. El amarillo ayuda a reconocer la marca a distancia, incluso en un vehículo de trabajo.</p><p class="note">Proyecto conceptual</p>
+          <img src="tekne.jpg" alt="Identidad de Tekné sobre el lateral de una camioneta" width="902" height="858" decoding="async">
+        </template>
+      <button class="work" data-id="8" data-cat="Redes" aria-haspopup="dialog">
+        <span class="picture"><img class="p8" src="riva.jpg" alt="" width="682" height="682" decoding="async" loading="lazy"></span>
+        <span class="n micro">08</span>
+        <span class="projectname">Riva Celulares</span>
+        <span class="kind">Redes sociales</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
           <p>Llevé el violeta de la marca a las tarjetas, las tazas y las publicaciones del local. En redes, usé preguntas breves para abrir la conversación con quienes estaban por elegir un teléfono.</p>
           <img src="riva.jpg" alt="Taza, tarjetas y diseño para redes de Riva Celulares" width="682" height="682" decoding="async">
         </template>
-      </article>
+      <button class="work" data-id="2" data-cat="Ilustración" aria-haspopup="dialog">
+        <span class="picture"><img class="p2" src="tela.jpg" alt="" width="1459" height="710" decoding="async" loading="lazy"></span>
+        <span class="n micro">09</span>
+        <span class="projectname">Retratos</span>
+        <span class="kind">Ilustración</span>
+        <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg>
+      </button>
+      <template>
+          <p>¿Cuánto de una cara se puede dejar en blanco sin perder el parecido? En estos tres retratos construí las facciones con planos de color y dejé que el papel completara las luces. Después probé cómo se leían en un libro, un afiche y una bolsa.</p>
+          <img src="tela.jpg" alt="Retratos aplicados a un libro, un afiche y una bolsa" width="1459" height="710" decoding="async">
+          <img src="rostros.jpg" alt="Serie de tres retratos en planos de color" width="1600" height="746" decoding="async">
+        </template>
     </div>
-    <div class="files"><a class="download" href="Carolina-Klein-Portfolio.pdf" download><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Descargar portfolio</a></div>
+    <a class="file" href="Carolina-Klein-Portfolio.pdf" download>Descargar portfolio <svg aria-hidden="true" class="arrow down" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></a>
   </section>
-  <section class="pink" id="perfil">
-    <div class="wrap bio">
-      <div><h2>Sobre <i>mí</i></h2><span class="place">Córdoba, Argentina</span></div>
-      <div>
-        <p>Soy Carolina Agustina Klein. Diseño libros, ilustro historias y creo identidades visuales para marcas.</p>
-        <p>Me gusta pensar qué pasa con una imagen cuando cambia de soporte. Una inicial se vuelve estampado en una bolsa. Una ilustración de tapa encuentra su lugar en las páginas de un cuento.</p>
-        <p>Esa pregunta también me acompaña en el aula y en mi doctorado en Diseño. Investigo cómo circulan las imágenes y los relatos entre medios y plataformas digitales.</p>
-      </div>
-    </div>
-  </section>
-  <section class="wrap bio" id="trayectoria">
-    <div><h2>Trayectoria</h2><a class="download" href="Carolina-Klein-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Descargar CV</a></div>
+  <section id="perfil">
+    <div class="bioImage"><img loading="lazy" src="carolina.jpg" alt="Carolina Klein con anteojos blancos" width="722" height="985" decoding="async"></div>
     <div>
-      <details open><summary>Experiencia profesional</summary>
+      <h2>Sobre <i>mí</i></h2>
+      <p>Soy Carolina Agustina Klein. Diseño libros, ilustro historias y creo identidades visuales para marcas.</p>
+      <p>Me gusta pensar qué pasa con una imagen cuando cambia de soporte. Una inicial se vuelve estampado en una bolsa. Una ilustración de tapa encuentra su lugar en las páginas de un cuento.</p>
+      <p>Esa pregunta también me acompaña en el aula y en mi doctorado en Diseño. Investigo cómo circulan las imágenes y los relatos entre medios y plataformas digitales.</p>
+      <a class="file" href="Carolina-Klein-CV.pdf" download>Descargar CV <svg aria-hidden="true" class="arrow down" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></a>
+    </div>
+  </section>
+  <section id="trayectoria">
+    <h2>Trayectoria<i>.</i></h2>
+    <div>
+      <details><summary>Experiencia profesional</summary>
         <div><small>2023 – 2026</small><h3>Diseñadora gráfica independiente</h3><p>Diseñé identidades, campañas digitales y piezas audiovisuales. Ilustré cubiertas para Ediciones del Puente y un libro infantil completo.</p></div>
         <div><small>Mayo de 2025 – marzo de 2026</small><h3>Universidad Nacional de Villa Mercedes</h3><p>Asesoré proyectos culturales y coordiné la jornada Filosofía y Arte en Vivo.</p></div>
         <div><small>Desde mayo de 2025</small><h3>Consejería en una asociación de artistas plásticos</h3><p>Como consejera, organizo actividades y colaboro en su difusión.</p></div>
@@ -214,193 +205,60 @@
     </div>
   </section>
 </main>
-<footer class="pink" id="contacto">
-  <div class="wrap">
-    <div class="quote-layout">
-      <div class="pitch">
-        <h2>¿Trabajamos <i>juntos?</i></h2>
-        <p>Contame qué tenés en mente. Te envío un presupuesto por correo en un máximo de <strong>48 horas.</strong></p>
-        <div class="contact">
-          <a href="mailto:carolinaa.klein@gmail.com">carolinaa.klein@gmail.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-          <button id="copy" class="pill outline" aria-live="polite">Copiar correo</button>
-        </div>
-      </div>
-      <section class="ticket" aria-labelledby="ticket-title">
-        <div class="ticket-top">
-          <img src="flor.svg" width="38" height="38" alt="">
-          <h3 id="ticket-title">Ticket <i>de presupuesto</i></h3>
-          <span class="stamp">48 h</span>
-        </div>
-        <form id="quote" method="post" action="/api/ticket">
-          <div class="ticket-body">
-            <label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre" minlength="2" maxlength="80" required></label>
-            <label>Correo electrónico<input name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" maxlength="180" required></label>
-            <label class="full">¿Qué servicio necesitás?
-              <select name="servicio" required>
-                <option value="">Elegí un servicio</option>
-                <option>Diseño editorial y maquetación</option>
-                <option>Diseño de tapas de libros</option>
-                <option>Ilustración y retratos</option>
-                <option>Identidad visual y logotipos</option>
-                <option>Diseño para redes y campañas digitales</option>
-                <option>Packaging y papelería</option>
-                <option>Otro proyecto de diseño</option>
-              </select>
-            </label>
-            <label class="full">Contame sobre tu proyecto
-              <textarea name="proyecto" rows="4" minlength="10" maxlength="2000" required placeholder="¿Qué piezas necesitás, cuántas y para cuándo?"></textarea>
-            </label>
-            <input type="text" name="website" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
-            <small class="full">Solo voy a usar tus datos para responder a esta consulta.</small>
-            <p class="full" id="ticket-error" role="alert" hidden></p>
-          </div>
-          <div class="ticket-stub">
-            <span class="barcode" aria-hidden="true"></span>
-            <button class="pill solid" type="submit"><span>Enviar ticket</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
-          </div>
-        </form>
-        <div class="receipt" tabindex="-1" hidden>
-          <p>¡Ticket enviado!</p>
-          <strong id="ticket-id"></strong>
-          <p>Guardá este número. Te voy a enviar el presupuesto al correo que indicaste dentro de las próximas 48 horas.</p>
-          <button type="button" class="pill outline">Enviar otra consulta</button>
-        </div>
-      </section>
-    </div>
-    <div class="bottom">
-      <a href="#inicio" class="logo" aria-label="Carolina Klein, inicio"><img class="flower" src="flor.svg" alt="">klein</a>
-      <a href="#inicio" class="back">Volver arriba <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+<footer id="contacto">
+  <div class="pitch">
+    <h2>¿Trabajamos<br><i>juntos?</i></h2>
+    <p>Contame qué tenés en mente. Te envío un presupuesto por correo en un máximo de <strong>48 horas.</strong></p>
+    <div class="contact">
+      <a class="file" href="mailto:carolinaa.klein@gmail.com">carolinaa.klein@gmail.com <svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></a>
+      <button id="copy" aria-live="polite">Copiar correo</button>
     </div>
   </div>
+  <section class="ticket" aria-labelledby="ticket-title">
+    <h3 id="ticket-title">Ticket <i>de presupuesto</i> <svg class="star" viewBox="-48 -48 96 96" aria-hidden="true"><path transform="rotate(0)" d="M-3-46h6v92h-6z"/><path transform="rotate(22.5)" d="M-3-46h6v92h-6z"/><path transform="rotate(45)" d="M-3-46h6v92h-6z"/><path transform="rotate(67.5)" d="M-3-46h6v92h-6z"/><path transform="rotate(90)" d="M-3-46h6v92h-6z"/><path transform="rotate(112.5)" d="M-3-46h6v92h-6z"/><path transform="rotate(135)" d="M-3-46h6v92h-6z"/><path transform="rotate(157.5)" d="M-3-46h6v92h-6z"/></svg></h3>
+    <form id="quote" method="post" action="/api/ticket">
+      <label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre" minlength="2" maxlength="80" required></label>
+        <label>Correo electrónico<input name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" maxlength="180" required></label>
+        <label>¿Qué servicio necesitás?
+          <select name="servicio" required>
+            <option value="">Elegí un servicio</option>
+            <option>Diseño editorial y maquetación</option>
+            <option>Diseño de tapas de libros</option>
+            <option>Ilustración y retratos</option>
+            <option>Identidad visual y logotipos</option>
+            <option>Diseño para redes y campañas digitales</option>
+            <option>Packaging y papelería</option>
+            <option>Otro proyecto de diseño</option>
+          </select>
+        </label>
+        <label>Contame sobre tu proyecto
+          <textarea name="proyecto" rows="3" minlength="10" maxlength="2000" required placeholder="¿Qué piezas necesitás, cuántas y para cuándo?"></textarea>
+        </label>
+        <input type="text" name="website" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <small>Solo voy a usar tus datos para responder a esta consulta.</small>
+        <p id="ticket-error" role="alert" hidden></p>
+      <button type="submit"><span>Enviar ticket</span><svg aria-hidden="true" class="arrow out" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></button>
+    </form>
+    <div class="receipt" tabindex="-1" hidden>
+      <p>¡Ticket enviado!</p>
+      <strong id="ticket-id"></strong>
+      <p>Guardá este número. Te voy a enviar el presupuesto al correo que indicaste dentro de las próximas 48 horas.</p>
+      <button type="button">Enviar otra consulta</button>
+    </div>
+  </section>
 </footer>
-<dialog aria-labelledby="work">
-  <div class="toolbar">
-    <span class="category"></span>
-    <button id="close" aria-label="Cerrar proyecto"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+<div class="bottom">
+  <span>Carolina Klein</span>
+  <a href="#inicio">Volver al inicio <svg aria-hidden="true" class="arrow up" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></a>
+</div>
+<dialog aria-labelledby="detail">
+  <button id="close" aria-label="Cerrar proyecto">×</button>
+  <div id="content">
+    <span class="micro"></span>
+    <h2 id="detail"></h2>
+    <div id="description"></div>
+    <button class="file" id="next">Proyecto siguiente <svg aria-hidden="true" class="arrow right" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></svg></button>
   </div>
-  <h2 id="work"></h2>
-  <div id="detail"></div>
-  <button class="pill solid" id="next">Siguiente proyecto <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
 </dialog>
-<script>
-  const menu = document.querySelector('.menu');
-  const nav = document.querySelector('#nav');
-  function toggleMenu(open) {
-    nav.classList.toggle('visible', open);
-    menu.setAttribute('aria-expanded', open);
-  }
-  menu.onclick = () => {
-    const opening = !nav.classList.contains('visible');
-    toggleMenu(opening);
-    if (opening) nav.querySelector('a').focus({preventScroll:true});
-  };
-  document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false); });
-  document.addEventListener('focusin', e => {
-    if (!nav.contains(e.target) && e.target !== menu) toggleMenu(false);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('visible')) {
-      toggleMenu(false);
-      menu.focus();
-    }
-  });
-
-  const filters = [...document.querySelectorAll('.filters button')];
-  const works = [...document.querySelectorAll('article')];
-  const modal = document.querySelector('dialog');
-  const next = document.querySelector('#next');
-  let selected;
-  const visible = () => works.filter(work => !work.hidden);
-  filters.forEach(button => button.onclick = () => {
-    filters.forEach(b => b.setAttribute('aria-pressed', b === button));
-    works.forEach(work => work.hidden = button !== filters[0] && work.dataset.category !== button.textContent);
-    const total = visible().length;
-    document.querySelector('#count').textContent = total === 1 ? '1 proyecto' : total + ' proyectos';
-  });
-  function openWork(work) {
-    selected = work;
-    modal.querySelector('.category').textContent = work.querySelector('.category').textContent;
-    modal.querySelector('#work').textContent = work.querySelector('.title').textContent;
-    modal.querySelector('#detail').replaceChildren(work.querySelector('template').content.cloneNode(true));
-    next.hidden = visible().length < 2;
-    if (!modal.open) modal.showModal();
-    modal.querySelector('#close').focus({preventScroll:true});
-    modal.scrollTop = 0;
-  }
-  works.forEach(work => work.querySelector('button').onclick = () => openWork(work));
-  next.onclick = () => {
-    const group = visible();
-    openWork(group[(group.indexOf(selected) + 1) % group.length]);
-  };
-  modal.querySelector('#close').onclick = () => modal.close();
-  modal.onclick = event => {
-    if (event.target !== modal) return;
-    const rect = modal.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
-  };
-
-  const copy = document.querySelector('#copy');
-  let reset;
-  copy.onclick = async () => {
-    const address = document.querySelector('.contact a').textContent.trim();
-    try {
-      await navigator.clipboard.writeText(address);
-      copy.textContent = '¡Copiado!';
-    } catch {
-      window.prompt('Copiá mi correo', address);
-    }
-    clearTimeout(reset);
-    reset = setTimeout(() => copy.textContent = 'Copiar correo', 2200);
-  };
-  const quote = document.querySelector('#quote');
-  const receipt = document.querySelector('.receipt');
-  const problem = document.querySelector('#ticket-error');
-  const submit = quote.querySelector('[type=submit]');
-  const label = submit.querySelector('span');
-  const fail = 'No pude confirmar el envío. Conservé tus datos en el formulario. Podés reintentar o escribirme por correo.';
-  quote.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (submit.disabled) return;
-    problem.hidden = true;
-    const fields = Object.fromEntries(new FormData(quote));
-    if (fields.nombre.trim().length < 2 || fields.proyecto.trim().length < 10) {
-      problem.textContent = 'Revisá tu nombre y escribí al menos 10 caracteres sobre el proyecto.';
-      problem.hidden = false;
-      return;
-    }
-    submit.disabled = true;
-    label.textContent = 'Enviando…';
-    try {
-      const response = await fetch(quote.action, {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(fields), signal:AbortSignal.timeout(20000)
-      });
-      if (!response.ok) {
-        problem.textContent = response.status === 429 ? 'Esperá un minuto antes de volver a enviar el ticket.' :
-          response.status === 400 ? 'Revisá tu nombre, correo, servicio y descripción.' : fail;
-        problem.hidden = false;
-        return;
-      }
-      const result = await response.json();
-      if (!/^CK-[A-F0-9]{10}$/.test(result.ticket)) throw new Error('Respuesta incompleta');
-      document.querySelector('#ticket-id').textContent = result.ticket;
-      quote.reset();
-      quote.hidden = true;
-      receipt.hidden = false;
-      receipt.focus();
-    } catch {
-      problem.textContent = fail;
-      problem.hidden = false;
-    } finally {
-      submit.disabled = false;
-      label.textContent = 'Enviar ticket';
-    }
-  });
-  receipt.querySelector('button').onclick = () => {
-    receipt.hidden = true;
-    quote.hidden = false;
-    quote.elements.nombre.focus();
-  };
-</script>
 </body>
 </html>

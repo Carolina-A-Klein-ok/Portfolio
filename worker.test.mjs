@@ -9,7 +9,7 @@ const makeRequest = data => new Request('https://example.com/api/ticket',{
 });
 const env={TICKET_LIMIT:{limit:async()=>({success:true})}};
 test('El formulario y el correo admiten los mismos servicios', async()=>{
-  const options=[...readFileSync('index.html','utf8').matchAll(/<option>(.*?)<\/option>/g)].map(m=>m[1]);
+  const options=[...readFileSync(new URL('./index.html',import.meta.url),'utf8').matchAll(/<option>(.*?)<\/option>/g)].map(m=>m[1]);
   assert.deepEqual(options,services);
   for(const servicio of services){
     let message;
