@@ -30,7 +30,7 @@
     <nav id="nav" aria-label="Principal">
       <a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a href="#trayectoria">Trayectoria</a>
     </nav>
-    <a class="pill outline" href="#contacto">Hablemos <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    <a class="pill outline" href="#contacto">Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación"><span></span><span></span></button>
   </header>
 </div>
@@ -216,10 +216,56 @@
 </main>
 <footer class="pink" id="contacto">
   <div class="wrap">
-    <h2>¿Trabajamos <i>juntos?</i></h2>
-    <div class="contact">
-      <a href="mailto:carolinaa.klein@gmail.com">carolinaa.klein@gmail.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-      <button id="copy" class="pill outline" aria-live="polite">Copiar correo</button>
+    <div class="quote-layout">
+      <div class="pitch">
+        <h2>¿Trabajamos <i>juntos?</i></h2>
+        <p>Contame qué tenés en mente. Te envío un presupuesto por correo en un máximo de <strong>48 horas.</strong></p>
+        <div class="contact">
+          <a href="mailto:carolinaa.klein@gmail.com">carolinaa.klein@gmail.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <button id="copy" class="pill outline" aria-live="polite">Copiar correo</button>
+        </div>
+      </div>
+      <section class="ticket" aria-labelledby="ticket-title">
+        <div class="ticket-top">
+          <img src="flor.svg" width="38" height="38" alt="">
+          <h3 id="ticket-title">Ticket <i>de presupuesto</i></h3>
+          <span class="stamp">48 h</span>
+        </div>
+        <form id="quote" method="post" action="/api/ticket">
+          <div class="ticket-body">
+            <label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre" minlength="2" maxlength="80" required></label>
+            <label>Correo electrónico<input name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" maxlength="180" required></label>
+            <label class="full">¿Qué servicio necesitás?
+              <select name="servicio" required>
+                <option value="">Elegí un servicio</option>
+                <option>Diseño editorial y maquetación</option>
+                <option>Diseño de tapas de libros</option>
+                <option>Ilustración y retratos</option>
+                <option>Identidad visual y logotipos</option>
+                <option>Diseño para redes y campañas digitales</option>
+                <option>Packaging y papelería</option>
+                <option>Otro proyecto de diseño</option>
+              </select>
+            </label>
+            <label class="full">Contame sobre tu proyecto
+              <textarea name="proyecto" rows="4" minlength="10" maxlength="2000" required placeholder="¿Qué piezas necesitás, cuántas y para cuándo?"></textarea>
+            </label>
+            <input type="text" name="website" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <small class="full">Solo voy a usar tus datos para responder a esta consulta.</small>
+            <p class="full" id="ticket-error" role="alert" hidden></p>
+          </div>
+          <div class="ticket-stub">
+            <span class="barcode" aria-hidden="true"></span>
+            <button class="pill solid" type="submit"><span>Enviar ticket</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></button>
+          </div>
+        </form>
+        <div class="receipt" tabindex="-1" hidden>
+          <p>¡Ticket enviado!</p>
+          <strong id="ticket-id"></strong>
+          <p>Guardá este número. Te voy a enviar el presupuesto al correo que indicaste dentro de las próximas 48 horas.</p>
+          <button type="button" class="pill outline">Enviar otra consulta</button>
+        </div>
+      </section>
     </div>
     <div class="bottom">
       <a href="#inicio" class="logo" aria-label="Carolina Klein, inicio"><img class="flower" src="flor.svg" alt="">klein</a>
@@ -305,6 +351,55 @@
     }
     clearTimeout(reset);
     reset = setTimeout(() => copy.textContent = 'Copiar correo', 2200);
+  };
+  const quote = document.querySelector('#quote');
+  const receipt = document.querySelector('.receipt');
+  const problem = document.querySelector('#ticket-error');
+  const submit = quote.querySelector('[type=submit]');
+  const label = submit.querySelector('span');
+  const fail = 'No pude confirmar el envío. Conservé tus datos en el formulario. Podés reintentar o escribirme por correo.';
+  quote.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    problem.hidden = true;
+    const fields = Object.fromEntries(new FormData(quote));
+    if (fields.nombre.trim().length < 2 || fields.proyecto.trim().length < 10) {
+      problem.textContent = 'Revisá tu nombre y escribí al menos 10 caracteres sobre el proyecto.';
+      problem.hidden = false;
+      return;
+    }
+    submit.disabled = true;
+    label.textContent = 'Enviando…';
+    try {
+      const response = await fetch(quote.action, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(fields), signal:AbortSignal.timeout(20000)
+      });
+      if (!response.ok) {
+        problem.textContent = response.status === 429 ? 'Esperá un minuto antes de volver a enviar el ticket.' :
+          response.status === 400 ? 'Revisá tu nombre, correo, servicio y descripción.' : fail;
+        problem.hidden = false;
+        return;
+      }
+      const result = await response.json();
+      if (!/^CK-[A-F0-9]{10}$/.test(result.ticket)) throw new Error('Respuesta incompleta');
+      document.querySelector('#ticket-id').textContent = result.ticket;
+      quote.reset();
+      quote.hidden = true;
+      receipt.hidden = false;
+      receipt.focus();
+    } catch {
+      problem.textContent = fail;
+      problem.hidden = false;
+    } finally {
+      submit.disabled = false;
+      label.textContent = 'Enviar ticket';
+    }
+  });
+  receipt.querySelector('button').onclick = () => {
+    receipt.hidden = true;
+    quote.hidden = false;
+    quote.elements.nombre.focus();
   };
 </script>
 </body>

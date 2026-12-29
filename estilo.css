@@ -200,3 +200,55 @@ dialog img {width:auto;height:auto;margin:24px auto 0;max-height:76vh;border-rad
 }
 
 @media (max-width:360px) {header {gap:8px} .logo {font-size:28px} header .outline {padding:0 12px} .filters {row-gap:8px} .filters button {padding-inline:5px}}
+
+.quote-layout {display:grid;grid-template-columns: .86fr 1.14fr;align-items:center;gap:5%}
+.pitch h2 {font-size:clamp(54px,6.15vw,94px)}
+.pitch h2 i {display:block;margin:.06em 0 0}
+.pitch>p {font-size:clamp(19px,1.7vw,26px);line-height:1.35;letter-spacing:-.03em;max-width:32ch;margin-top:28px}
+.pitch .contact {align-items:flex-start;flex-direction:column;gap:14px}
+.pitch .contact a {font-size:clamp(20px,1.9vw,30px)}
+.ticket {--pad:clamp(22px,2.6vw,42px);background:var(--paper);border-radius:18px;box-shadow:0 12px 34px #60203c14;color:var(--ink);min-width:0}
+.ticket-top,.ticket-stub {display:flex;gap:14px;align-items:center;padding:24px var(--pad)}
+.ticket-top {border-bottom:1px solid #d7cec8}
+.ticket-top h3 {font-size:clamp(28px,2.55vw,40px);line-height:1;letter-spacing:-.05em}
+.stamp {font:600 25px/1 Caveat,cursive;margin-left:auto;border:2px solid currentColor;border-radius:50%;padding:6px 12px;white-space:nowrap;transform:rotate(-9deg);background:#ffdf54}
+.ticket-body {display:grid;grid-template-columns:1fr 1.3fr;gap:19px 16px;padding:26px var(--pad)}
+.ticket label {display:grid;font-size:15px;font-weight:650;gap:7px;min-width:0}
+.ticket :is(input,textarea,select) {width:100%;min-width:0;background:#fff;border:1px solid #b6aea9;border-radius:9px;font:400 16px/1.4 "DM Sans",sans-serif;color:inherit;padding:12px}
+.ticket .sr {width:1px;padding:0}
+.ticket select {text-overflow:ellipsis}
+.ticket textarea {resize:vertical;min-height:106px}
+.ticket small {font-size:14px}
+.ticket .full {grid-column:1/-1}
+.ticket-stub {position:relative;justify-content:space-between;border-top:2px dashed #c9bdb6}
+.ticket-stub::before,.ticket-stub::after {content:"";width:30px;height:30px;background:var(--pink);border-radius:50%;position:absolute;top:-16px;left:-15px}
+.ticket-stub::after {left:auto;right:-15px}
+.barcode {width:30%;height:39px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 10px,currentColor 10px 15px,transparent 15px 17px,currentColor 17px 20px,transparent 20px 24px,currentColor 24px 25px,transparent 25px 27px)}
+#ticket-error {font-size:15px;color:#922443}
+.ticket button:disabled {opacity:.65;cursor:wait}
+.receipt {padding:var(--pad);text-align:center}
+.receipt p:first-child {font-size:34px;font-weight:700;letter-spacing:-.05em}
+.receipt strong {display:block;letter-spacing:.11em;margin:12px auto}
+.receipt button {margin-top:22px}
+@media(max-width:1000px){
+  .quote-layout {grid-template-columns:1fr;gap:32px;max-width:680px;margin:auto}
+  .pitch h2 i {display:inline;margin-left:.08em}
+  .pitch>p {max-width:50ch;margin-top:18px}
+  .pitch .contact {margin-top:20px;align-items:center;flex-direction:row}
+}
+@media(max-width:600px){
+  .pitch h2 {font-size:10.6vw}
+  .ticket {--pad:19px}
+  .ticket-body {grid-template-columns:1fr;gap:15px}
+  .ticket-top {gap:9px;padding-block:19px}
+  .ticket-top img {width:27px;height:auto}
+  .ticket-top h3 {font-size:clamp(23px,6.7vw,32px)}
+  .stamp {font-size:20px;padding:5px 8px}
+  .ticket-stub .solid {padding:0 16px;gap:8px}
+  .ticket-stub {padding-block:19px}
+  .pitch .contact .pill {font-size:14px;min-height:38px}
+
+}
+
+@media(max-width:480px){header .outline {font-size:13px;padding:0 11px;gap:5px}header {gap:7px}}
+@media(max-width:360px){header .outline .icon {display:none}header .outline {padding:0 8px;font-size:12px}}

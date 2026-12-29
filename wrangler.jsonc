@@ -1,0 +1,34 @@
+{
+  "name": "portfolio",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ],
+    "not_found_handling": "404-page"
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "carolinaa.klein@gmail.com"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "TICKET_LIMIT",
+      "namespace_id": "7312",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}
