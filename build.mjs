@@ -9,10 +9,10 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 // Solo versiones públicas revisadas. Al renovar un PDF, comprobar su contenido,
 // sus enlaces y metadatos antes de actualizar la huella correspondiente.
 const reviewed = {
-  'marca.svg': 'f9e10dfea93a4154ed7b14152a02c4433eb478cb99f2f16f7cf06aa5d15ba364',
+  'marca.svg': '5f07d8a58cc8e27ec17fe82f82421ee228d0fd6e0530d03c5c28a9fef5332fc6',
   'carolina.jpg': '876a55f4d83010136c91a3eb6a9942cd67790e956240009c109850354dbccafe',
-  'Carolina-Klein-CV.pdf': 'd59ba21a842d679fd78cb279989f39958a05805dcb693c71c0b98113f187e32a',
-  'Carolina-Klein-Portfolio.pdf': '97d474eda22ea4b79d165c62051be9672b30f957f4823660290071e7b0aaff76'
+  'Carolina-Klein-CV.pdf': '726d69f26b1e446713b4f489bc2e344c912607e136c1790954c0d577150fbac0',
+  'Carolina-Klein-Portfolio.pdf': '16f3cae702f9acbabd55340790da5086668f1a844f2f433aad734bec208940e7'
 };
 const photos = 'aves bolsa estrellas gro interior open papel pendulo rhizoma riva rostros tekne tela'.split(' ').map(n => n+'.jpg');
 const files = new Map();
@@ -39,7 +39,17 @@ new Script(files.get('portfolio.js').toString(), {filename:'portfolio.js'});
 assert(html.includes('action="/api/ticket"'));
 assert.equal((html.match(/class="work"/g) || []).length, 9);
 assert.equal((html.match(/<template>/g) || []).length, 9);
-assert.equal((html.match(/class="frame f/g) || []).length, 5);
+const panels = [...html.matchAll(/<button class="panel" data-id="(\d+)"[^>]*><img [^>]*src="([^"]+)"/g)];
+const works = [...html.matchAll(/<button class="work" data-id="(\d+)" data-servicio="([a-z]+)"[^>]*>\s*<span class="picture"><img [^>]*src="([^"]+)"/g)];
+const services = new Set([...html.matchAll(/<option data-servicio="([a-z]+)">/g)].map(m => m[1]));
+assert.equal(services.size, 7);
+assert.equal(new Set(works.map(w => w[1])).size, 9);
+assert.deepEqual(panels.map(p => p.slice(1)), works.map(w => [w[1], w[3]]), 'El expositor debe seguir el orden del índice');
+for (const [,id,service] of works) {
+  assert(services.has(service), 'Revisar servicio de la obra '+id);
+}
+assert.equal((html.match(/aria-current="true"/g) || []).length, 1);
+assert(!html.includes('CK-DEMO'));
 
 // Entregar los mismos WOFF2 por separado para que se descarguen en paralelo
 // y el navegador pueda reutilizarlos sin bloquear la hoja de estilos.

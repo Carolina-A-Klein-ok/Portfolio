@@ -27,89 +27,172 @@ document.addEventListener('keydown', event => {
 });
 window.matchMedia('(max-width:760px)').addEventListener('change', () => toggleMenu(false));
 
-// El orden del índice define el carrusel. Los filtros solo afectan la navegación del índice.
+// El expositor y el índice comparten las mismas fichas. Cada recorrido conserva su filtro.
 const filters = all('.filters button');
 const works = all('.work');
-const modal = $('dialog');
-const next = $('#next');
-const titleOf = work => work.querySelector('.projectname').textContent;
+const panels = all('.panel');
+const hero = $('.hero');
+const studio = $('#studio');
+const light = $('#light');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const visible = () => works.filter(work => !work.hidden);
-let group, selected;
+const titleOf = work => work.querySelector('.projectname').textContent;
+const loop = (i, size) => (i % size + size) % size;
+const num = n => String(n).padStart(2, '0');
+let active = 0;
+let group, selected, pictures, picture;
+
 filters.forEach(button => button.onclick = () => {
   filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   works.forEach(work => work.hidden = button !== filters[0] && work.dataset.cat !== button.textContent);
   const total = visible().length;
   $('#count').textContent = total === 1 ? '1 proyecto' : total + ' proyectos';
 });
+
+function selectPanel(index) {
+  active = loop(index, panels.length);
+  panels.forEach((button, i) => {
+    button.setAttribute('aria-current', String(i === active));
+    button.tabIndex = i === active ? 0 : -1;
+  });
+  $('.current span').textContent = titleOf(works[active]);
+}
+panels.forEach((button, i) => {
+  button.onpointerenter = event => {
+    if (event.pointerType === 'mouse') selectPanel(i);
+  };
+  button.onclick = event => {
+    // En pantallas táctiles el primer toque muestra el nombre y el segundo abre la obra.
+    if (i !== active && event.pointerType === 'touch') return selectPanel(i);
+    selectPanel(i);
+    openWork(works[i], works);
+  };
+});
+$('.current').onclick = () => openWork(works[active], works);
+works.forEach(work => work.onclick = () => openWork(work, visible()));
+
+// El retrato se mueve apenas con el cursor. Sin movimiento en táctil o con movimiento reducido.
+const cover = $('.cover');
+cover.onpointermove = event => {
+  if (event.pointerType !== 'mouse' || !motion.matches) return;
+  const rect = cover.getBoundingClientRect();
+  cover.style.setProperty('--x', ((event.clientX - rect.left) / rect.width - .5).toFixed(3));
+  cover.style.setProperty('--y', ((event.clientY - rect.top) / rect.height - .5).toFixed(3));
+};
+cover.onpointerleave = () => {
+  cover.style.removeProperty('--x');
+  cover.style.removeProperty('--y');
+};
+
+function reveal(element) {
+  if (motion.matches) element.animate(
+    [{opacity:0, translate:'0 7px'}, {opacity:1, translate:'0 0'}],
+    {duration:290, easing:'ease-out'}
+  );
+}
+
+function setPicture(index) {
+  picture = loop(index, pictures.length);
+  const photo = pictures[picture];
+  for (const img of [$('.artwork img'), $('.light-image img')]) {
+    img.src = photo.getAttribute('src');
+    img.alt = photo.alt;
+  }
+  $('.artwork').setAttribute('aria-label', 'Ampliar imagen, ' + photo.alt);
+  all('.pictures button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === picture)));
+  $('.light-controls').hidden = pictures.length === 1;
+  $('.light-controls span').textContent = num(picture + 1) + ' / ' + num(pictures.length);
+  reveal(light.open ? $('.light-image img') : $('.artwork img'));
+}
 function openWork(work, selection) {
   selected = work;
   group = selection;
-  $('#content .micro').textContent = work.querySelector('.kind').textContent;
-  $('#detail').textContent = titleOf(work);
-  $('#description').replaceChildren(work.nextElementSibling.content.cloneNode(true));
-  next.hidden = group.length < 2;
-  if (!modal.open) modal.showModal();
-  $('#close').focus({preventScroll:true});
-  modal.scrollTop = 0;
+  const index = group.indexOf(work);
+  const content = work.nextElementSibling.content.cloneNode(true);
+  const title = titleOf(work);
+  const firstWords = {0:2, 1:1, 3:2, 8:1}[work.dataset.id];
+  const words = title.split(' ');
+  const emphasis = document.createElement(firstWords ? 'i' : 'span');
+  emphasis.textContent = firstWords ? words.slice(firstWords).join(' ') : '.';
+  $('#detail').replaceChildren(firstWords ? words.slice(0, firstWords).join(' ') + ' ' : title, emphasis);
+  $('#cat').textContent = work.querySelector('.kind').textContent;
+  $('.description').replaceChildren(...content.querySelectorAll('p'));
+  pictures = Array.from(content.querySelectorAll('img'));
+  const choices = $('.pictures');
+  choices.hidden = pictures.length < 2;
+  choices.replaceChildren(...pictures.map((photo, i) => {
+    const button = document.createElement('button');
+    button.setAttribute('aria-label', 'Ver imagen ' + (i + 1) + ', ' + photo.alt);
+    const thumb = photo.cloneNode();
+    thumb.alt = '';
+    button.append(thumb);
+    button.onclick = () => setPicture(i);
+    return button;
+  }));
+  const coverFile = work.querySelector('img').getAttribute('src');
+  setPicture(Math.max(0, pictures.findIndex(p => p.getAttribute('src') === coverFile)));
+  $('#page').textContent = num(index + 1);
+  $('#total').textContent = num(group.length);
+  $('.meter').style.setProperty('--read', (index + 1) / group.length * 100 + '%');
+  $('#prevWork').disabled = $('#nextWork').disabled = group.length < 2;
+  if (!studio.open) studio.showModal();
+  $('.spread').scrollTop = $('.story').scrollTop = 0;
+  reveal($('.story'));
 }
-works.forEach(work => work.onclick = () => openWork(work, visible()));
-next.onclick = () => openWork(group[(group.indexOf(selected) + 1) % group.length], group);
-$('#close').onclick = () => modal.close();
-modal.onclick = event => {
-  if (event.target !== modal) return;
-  const r = modal.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close();
+function changeProject(step) {
+  if (group.length > 1) openWork(group[loop(group.indexOf(selected) + step, group.length)], group);
+}
+$('#prevWork').onclick = () => changeProject(-1);
+$('#nextWork').onclick = () => changeProject(1);
+$('#close').onclick = () => studio.close();
+$('.artwork').onclick = () => {
+  light.showModal();
+  reveal($('.light-image img'));
+};
+$('#closeLight').onclick = $('.light-image').onclick = () => light.close();
+all('.light-controls button').forEach((button, i) => button.onclick = () => setPicture(picture + (i ? 1 : -1)));
+studio.onclick = event => {
+  if (event.target !== studio) return;
+  const r = studio.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) studio.close();
 };
 
-const hero = $('.hero');
-const frames = all('.frame');
-const sequence = $('.sequence');
-const num = value => String(value).padStart(2, '0');
-const wrap = i => (i + works.length) % works.length;
-let active = 0;
-function slide(direction) {
-  active = wrap(active + direction);
-  frames.forEach(button => {
-    const step = Number(button.dataset.k);
-    const work = works[wrap(active + step)];
-    const photo = work.querySelector('img').cloneNode();
-    photo.loading = 'eager';
-    if (!step) photo.fetchPriority = 'high';
-    button.replaceChildren(photo);
-    button.setAttribute('aria-label', (step ? 'Mostrar ' : 'Abrir ') + titleOf(work));
-  });
-  $('.caption-title span').textContent = titleOf(works[active]);
-  $('.position').textContent = num(active + 1) + ' / ' + num(works.length);
+function swipe(target, move) {
+  let start;
+  target.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  target.addEventListener('touchcancel', () => start = null, {passive:true});
+  target.addEventListener('touchend', event => {
+    if (!start || window.visualViewport?.scale > 1.05) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.35) move(dx < 0 ? 1 : -1);
+  }, {passive:true});
 }
-function openCurrent() {
-  openWork(works[active], works);
-}
-$('.caption-title').onclick = openCurrent;
-frames.forEach(button => {
-  const step = Number(button.dataset.k);
-  button.onclick = step ? () => slide(step) : openCurrent;
-});
-all('[data-step]').forEach(button => button.onclick = () => slide(Number(button.dataset.step)));
+swipe($('.author-foot'), step => selectPanel(active + step));
+swipe($('.media'), step => pictures.length > 1 ? setPicture(picture + step) : changeProject(step));
+swipe($('.light-image'), step => setPicture(picture + step));
 document.addEventListener('keydown', event => {
-  if (modal.open || event.altKey || event.metaKey || event.ctrlKey || nav.classList.contains('visible')) return;
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-  if (event.target !== document.body && !hero.contains(event.target)) return;
-  if (hero.getBoundingClientRect().bottom < 80) return;
+  if (event.altKey || event.metaKey || event.ctrlKey || nav.classList.contains('visible')) return;
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  const step = event.key === 'ArrowLeft' ? -1 : 1;
+  const endKey = event.key === 'Home' || event.key === 'End';
+  if (endKey && !event.target.closest('.items')) return;
+  if (light.open || (studio.open && event.target.closest('.media') && pictures.length > 1)) {
+    setPicture(picture + step);
+    if (event.target.closest('.pictures')) all('.pictures button')[picture].focus({preventScroll:true});
+  } else if (studio.open) {
+    changeProject(step);
+  } else if ((event.target === document.body || hero.contains(event.target)) && hero.getBoundingClientRect().bottom > 80) {
+    const focused = panels.indexOf(event.target.closest('.panel'));
+    const start = focused < 0 ? active : focused;
+    selectPanel(endKey ? (event.key === 'Home' ? 0 : panels.length - 1) : start + step);
+    if (focused >= 0) panels[active].focus({preventScroll:true});
+  } else return;
   event.preventDefault();
-  slide(event.key === 'ArrowLeft' ? -1 : 1);
 });
-let start;
-sequence.addEventListener('touchstart', event => {
-  start = event.touches.length === 1 ? event.touches[0] : null;
-}, {passive:true});
-sequence.addEventListener('touchcancel', () => start = null, {passive:true});
-sequence.addEventListener('touchend', event => {
-  if (!start) return;
-  const dx = event.changedTouches[0].clientX - start.clientX;
-  const dy = event.changedTouches[0].clientY - start.clientY;
-  start = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) slide(dx < 0 ? 1 : -1);
-}, {passive:true});
 
 const copy = document.querySelector('#copy');
 let reset;
@@ -172,4 +255,21 @@ receipt.querySelector('button').onclick = () => {
   receipt.hidden = true;
   quote.hidden = false;
   quote.elements.nombre.focus();
+};
+
+// Sugerir el servicio de la obra sin pisar la elección ni el texto del visitante.
+const service = quote.elements.servicio;
+let chosenByVisitor = Boolean(service.value);
+service.addEventListener('change', () => chosenByVisitor = Boolean(service.value));
+quote.addEventListener('reset', () => chosenByVisitor = false);
+$('.brief').onclick = () => {
+  if (quote.hidden) {
+    receipt.hidden = true;
+    quote.hidden = false;
+  }
+  if (!chosenByVisitor && !submit.disabled) {
+    const option = Array.from(service.options).find(o => o.dataset.servicio === selected.dataset.servicio);
+    if (option) service.value = option.value;
+  }
+  studio.close();
 };
