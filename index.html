@@ -1,266 +1,311 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es-AR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="estilo.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffc9df">
+  <title>Carolina Klein — Diseño gráfico e ilustración</title>
+  <meta name="description" content="Diseño editorial, ilustración, identidad visual y campañas digitales por Carolina Agustina Klein, diseñadora gráfica y docente en la provincia de Córdoba, Argentina.">
+  <meta name="author" content="Carolina Agustina Klein">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Carolina Klein — Diseño gráfico e ilustración">
+  <meta property="og:description" content="Libros ilustrados, identidad visual y campañas digitales. Conocé los proyectos y la trayectoria de Carolina Klein.">
+  <link rel="icon" href="flor.svg">
+  <link rel="preload" as="image" href="carolina.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="fuentes.css">
+  <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body id="inicio">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+</svg>
+<a href="#proyectos" class="skip">Ir a proyectos</a>
+<div class="pink">
+  <header class="wrap">
+    <a href="#inicio" class="logo" aria-label="Carolina Klein, inicio"><img class="flower" src="flor.svg" alt="">klein</a>
+    <nav id="nav" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a><a href="#perfil">Sobre mí</a><a href="#trayectoria">Trayectoria</a>
+    </nav>
+    <a class="pill outline" href="#contacto">Hablemos <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación"><span></span><span></span></button>
+  </header>
+</div>
+<main>
+  <section class="pink" aria-labelledby="nombre">
+    <div class="hero wrap">
+      <div class="intro">
+        <h1 id="nombre">Carolina <br><i>Klein<svg viewBox="0 0 330 42" aria-hidden="true"><path d="M5 33Q148 -3 325 13Q214 13 84 38"/></svg></i></h1>
+        <p>Diseñadora gráfica e ilustradora.<br>Magíster en Comunicación Transmedia.</p>
+        <div class="actions"><a href="#proyectos" class="pill solid">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="download" href="Carolina-Klein-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Descargar CV</a></div>
+      </div>
+      <div class="art">
+        <svg class="swoop" viewBox="0 0 190 115" aria-hidden="true"><path d="M6 98C72 116 117 34 78 35C41 36 65 119 177 14M145 15L180 10L170 43"/></svg>
+        <figure>
+          <img src="carolina.jpg" width="722" height="985" fetchpriority="high" alt="Carolina Klein con anteojos blancos">
+          <figcaption>¡Hola, soy Caro! <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 37C-18 7 12 -4 20 14C36 -12 54 12 21 37Z"/></svg></figcaption>
+          <svg class="glints" viewBox="0 0 96 101" aria-hidden="true"><path d="M45 1Q44 36 75 41Q45 44 44 81Q40 45 13 42Q42 37 45 1M79 57Q79 74 95 77Q80 78 79 99Q76 79 62 77Q77 74 79 57"/></svg>
+          <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true">
+            <path fill="#ffdf54" stroke="currentColor" stroke-width="2" d="M110.00 60.00Q125.71 73.07 106.19 79.13Q115.71 97.22 95.36 95.36Q97.22 115.71 79.13 106.19Q73.07 125.71 60.00 110.00Q46.93 125.71 40.87 106.19Q22.78 115.71 24.64 95.36Q4.29 97.22 13.81 79.13Q-5.71 73.07 10.00 60.00Q-5.71 46.93 13.81 40.87Q4.29 22.78 24.64 24.64Q22.78 4.29 40.87 13.81Q46.93 -5.71 60.00 10.00Q73.07 -5.71 79.13 13.81Q97.22 4.29 95.36 24.64Q115.71 22.78 106.19 40.87Q125.71 46.93 110.00 60.00Z"/>
+            <ellipse cx="46" cy="48" rx="5" ry="12"/><ellipse cx="74" cy="48" rx="5" ry="12"/>
+            <path d="M29 65C38 94 81 97 91 65M26 66l7-3m54 0 7 3" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="wrap projects" id="proyectos">
+    <div class="bar">
+      <h2>Proyectos <i>seleccionados</i></h2>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button aria-pressed="true">Todos</button>
+        <button aria-pressed="false">Editorial</button>
+        <button aria-pressed="false">Identidad</button>
+        <button aria-pressed="false">Ilustración</button>
+        <button aria-pressed="false">Redes</button>
+      </div>
+    </div>
+    <p id="count" class="sr" role="status"></p>
+    <div class="grid">
+      <article data-category="Editorial">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="estrellas.jpg" alt="" width="854" height="1120" decoding="async" fetchpriority="low"></span>
+          <span class="title">El secreto de las estrellas<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Editorial</span>
+        </button></h3>
+        <template>
+          <p>Diseñé e ilustré la tapa y el interior del cuento de Romina Soledad Bada. En la cubierta, las curvas del cielo guían la mirada hasta la estrella. Adentro, el azul une el texto de una página con la escena de la otra.</p><p class="note">El Concejo Deliberante declaró el libro de interés legislativo, cultural y social en 2025.</p>
+          <img src="estrellas.jpg" alt="Cubierta con una niña y una estrella en un cielo azul" width="854" height="1120" decoding="async">
+          <img src="interior.jpg" alt="Dos escenas del cuento abierto" width="1600" height="621" decoding="async">
+        </template>
+      </article>
+      <article data-category="Identidad">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="bolsa.jpg" alt="" width="714" height="714" decoding="async" fetchpriority="low"></span>
+          <span class="title">Péndulo Argentina<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Identidad visual</span>
+        </button></h3>
+        <template>
+          <p>Dibujé un péndulo dentro de la P. Para la bolsa de tela, repetí la inicial hasta convertirla en una trama. En la tarjeta dejé que el signo apareciera una sola vez, rodeado de blanco.</p>
+          <img src="bolsa.jpg" alt="Bolsa de tela estampada con la inicial de Péndulo" width="714" height="714" decoding="async">
+          <img src="pendulo.jpg" alt="Tarjeta de Péndulo entre piezas de piedra" width="717" height="714" decoding="async">
+        </template>
+      </article>
+      <article data-category="Ilustración">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="tela.jpg" alt="" width="1459" height="710" decoding="async" fetchpriority="low"></span>
+          <span class="title">Retratos<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Ilustración</span>
+        </button></h3>
+        <template>
+          <p>¿Cuánto de una cara se puede dejar en blanco sin perder el parecido? En estos tres retratos construí las facciones con planos de color y dejé que el papel completara las luces. Después probé cómo se leían en un libro, un afiche y una bolsa.</p>
+          <img src="tela.jpg" alt="Retratos aplicados a un libro, un afiche y una bolsa" width="1459" height="710" decoding="async">
+          <img src="rostros.jpg" alt="Serie de tres retratos en planos de color" width="1600" height="746" decoding="async">
+        </template>
+      </article>
+      <article data-category="Editorial">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="aves.jpg" alt="" width="762" height="973" decoding="async" fetchpriority="low"></span>
+          <span class="title">Al vuelo de los colibríes<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Editorial</span>
+        </button></h3>
+        <template>
+          <p>Para la tapa del libro de Romina Soledad Bada dibujé dos colibríes en pleno vuelo. Incliné las alas en sentidos opuestos y dejé un pequeño espacio entre los picos para detener la escena justo antes del encuentro.</p><p class="note">Ediciones del Puente</p>
+          <img src="aves.jpg" alt="Dos colibríes rojos sobre una cubierta violeta" width="762" height="973" decoding="async">
+        </template>
+      </article>
+      <article data-category="Redes">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="open.jpg" alt="" width="1050" height="845" decoding="async" fetchpriority="low"></span>
+          <span class="title">OpenOn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Redes sociales</span>
+        </button></h3>
+        <template>
+          <p>Para esta consultora de recursos humanos incorporé el símbolo de encendido al nombre. Combiné fotos, palabras subrayadas y trazos a mano para presentar la nueva identidad y compartir consejos para armar un CV.</p>
+          <img src="open.jpg" alt="Identidad visual y publicaciones de OpenOn en violeta y amarillo" width="1050" height="845" decoding="async">
+        </template>
+      </article>
+      <article data-category="Identidad">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="rhizoma.jpg" alt="" width="794" height="1120" decoding="async" fetchpriority="low"></span>
+          <span class="title">Rhizoma<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Identidad visual</span>
+        </button></h3>
+        <template>
+          <p>La identidad de esta consultora de recursos humanos parte de una huella. Hice que las líneas del símbolo tuvieran más peso que las letras del nombre y probé ese contraste en dos escalas, desde una tarjeta hasta la fachada.</p>
+          <img src="rhizoma.jpg" alt="Marca de Rhizoma aplicada en una vidriera" width="794" height="1120" decoding="async">
+          <img src="papel.jpg" alt="Tarjetas y papelería de la consultora" width="800" height="598" decoding="async">
+        </template>
+      </article>
+      <article data-category="Identidad">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="tekne.jpg" alt="" width="902" height="858" decoding="async" fetchpriority="low"></span>
+          <span class="title">Tekné<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Identidad visual</span>
+        </button></h3>
+        <template>
+          <p>Para esta propuesta de servicios técnicos diseñé un símbolo de puntos conectados y lo repetí en la papelería. El amarillo ayuda a reconocer la marca a distancia, incluso en un vehículo de trabajo.</p><p class="note">Proyecto conceptual</p>
+          <img src="tekne.jpg" alt="Identidad de Tekné sobre el lateral de una camioneta" width="902" height="858" decoding="async">
+        </template>
+      </article>
+      <article data-category="Editorial">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="gro.jpg" alt="" width="1568" height="685" decoding="async" fetchpriority="low"></span>
+          <span class="title">Gropper<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Editorial</span>
+        </button></h3>
+        <template>
+          <p>Una puerta y dos diagonales forman el pasillo de la cubierta del libro de Emiliano Yaciuk. En la tapa, la luz blanca ocupa casi la mitad del espacio. En la contratapa apenas se asoma.</p><p class="note">Ediciones del Puente</p>
+          <img src="gro.jpg" alt="Tapa y contratapa en blanco y negro de Gropper" width="1568" height="685" decoding="async">
+        </template>
+      </article>
+      <article data-category="Redes">
+        <h3 class="project-heading"><button class="card" aria-haspopup="dialog">
+          <span class="thumb"><img loading="lazy" src="riva.jpg" alt="" width="682" height="682" decoding="async" fetchpriority="low"></span>
+          <span class="title">Riva Celulares<svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="category">Redes sociales</span>
+        </button></h3>
+        <template>
+          <p>Llevé el violeta de la marca a las tarjetas, las tazas y las publicaciones del local. En redes, usé preguntas breves para abrir la conversación con quienes estaban por elegir un teléfono.</p>
+          <img src="riva.jpg" alt="Taza, tarjetas y diseño para redes de Riva Celulares" width="682" height="682" decoding="async">
+        </template>
+      </article>
+    </div>
+    <div class="files"><a class="download" href="Carolina-Klein-Portfolio.pdf" download><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Descargar portfolio</a></div>
+  </section>
+  <section class="pink" id="perfil">
+    <div class="wrap bio">
+      <div><h2>Sobre <i>mí</i></h2><span class="place">Córdoba, Argentina</span></div>
+      <div>
+        <p>Soy Carolina Agustina Klein. Diseño libros, ilustro historias y creo identidades visuales para marcas.</p>
+        <p>Me gusta pensar qué pasa con una imagen cuando cambia de soporte. Una inicial se vuelve estampado en una bolsa. Una ilustración de tapa encuentra su lugar en las páginas de un cuento.</p>
+        <p>Esa pregunta también me acompaña en el aula y en mi doctorado en Diseño. Investigo cómo circulan las imágenes y los relatos entre medios y plataformas digitales.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap bio" id="trayectoria">
+    <div><h2>Trayectoria</h2><a class="download" href="Carolina-Klein-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Descargar CV</a></div>
+    <div>
+      <details open><summary>Experiencia profesional</summary>
+        <div><small>2023 – 2026</small><h3>Diseñadora gráfica independiente</h3><p>Diseñé identidades, campañas digitales y piezas audiovisuales. Ilustré cubiertas para Ediciones del Puente y un libro infantil completo.</p></div>
+        <div><small>Mayo de 2025 – marzo de 2026</small><h3>Universidad Nacional de Villa Mercedes</h3><p>Asesoré proyectos culturales y coordiné la jornada Filosofía y Arte en Vivo.</p></div>
+        <div><small>Desde mayo de 2025</small><h3>Consejería en una asociación de artistas plásticos</h3><p>Como consejera, organizo actividades y colaboro en su difusión.</p></div>
+        <div><small>2022</small><h3>Diario Puntal, Estudio Arcade y revista Entramar</h3><p>Maqueté páginas, gestioné redes y diseñé piezas gráficas durante mis prácticas. También integré el comité editorial de Entramar.</p></div>
+      </details>
+      <details><summary>Formación</summary>
+        <div><small>En curso desde 2025</small><h3>Doctorado en Diseño</h3><p>Universidad de Palermo</p></div>
+        <div><small>2026</small><h3>Maestría en Comunicación Transmedia</h3><p>Universidad Tecnológica de México</p></div>
+        <div><small>2024</small><h3>Licenciatura en Diseño y Comunicación Transmedia</h3><p>Universidad FASTA</p></div>
+        <div><small>2022</small><h3>Tecnicatura Superior en Diseño Gráfico</h3><p>Escuela Normal Superior Justo José de Urquiza</p></div>
+        <div><small>2023 – 2025</small><h3>Diplomaturas</h3><p>Diseño Web y Multimedial (UTN), Diseño y Producción Editorial (Fundación Gutenberg) y Comunicación Política e Institucional (Universidad Tecnológica de México).</p></div>
+      </details>
+      <details><summary>Docencia e investigación</summary>
+        <div><small>Desde 2025</small><h3>Universidad de Mendoza</h3><p>Dirigí cursos de Narrativas Transmedia y Diseño de Comunicación. Desde 2026 soy jefa de trabajos prácticos en cuatro materias, entre ellas Producción Gráfica y Semiótica.</p></div>
+        <div><small>Desde 2025</small><h3>Docencia de nivel superior</h3><p>Enseño en la Escuela Superior de Bellas Artes Líbero Pierini y, desde 2026, en la Escuela Normal Superior Justo José de Urquiza.</p></div>
+        <div><small>2024 – 2026</small><h3>Investigación en diseño y medios digitales</h3><p>Participé en proyectos de la Universidad de Mendoza, la Universidad de Guayaquil, la UBA y la Universidad FASTA sobre diseño biomimético, formación en diseño, comunicación política y educación a distancia.</p></div>
+      </details>
+      <details><summary>Publicaciones y reconocimientos</summary>
+        <div><small>2025 y 2026</small><h3>El secreto de las estrellas y No somos el final</h3><p>El Concejo Deliberante declaró de interés legislativo, cultural y social el cuento que ilustré y mi poemario, respectivamente.</p></div>
+        <div><small>2024 – 2026</small><h3>Escritura académica</h3><p>Escribí el libro Educar en la sociedad del entretenimiento, colaboré en dos capítulos y publiqué 14 artículos en revistas especializadas.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="pink" id="contacto">
+  <div class="wrap">
+    <h2>¿Trabajamos <i>juntos?</i></h2>
+    <div class="contact">
+      <a href="mailto:carolinaa.klein@gmail.com">carolinaa.klein@gmail.com <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="copy" class="pill outline" aria-live="polite">Copiar correo</button>
+    </div>
+    <div class="bottom">
+      <a href="#inicio" class="logo" aria-label="Carolina Klein, inicio"><img class="flower" src="flor.svg" alt="">klein</a>
+      <a href="#inicio" class="back">Volver arriba <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</footer>
+<dialog aria-labelledby="work">
+  <div class="toolbar">
+    <span class="category"></span>
+    <button id="close" aria-label="Cerrar proyecto"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+  <h2 id="work"></h2>
+  <div id="detail"></div>
+  <button class="pill solid" id="next">Siguiente proyecto <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+</dialog>
+<script>
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('#nav');
+  function toggleMenu(open) {
+    nav.classList.toggle('visible', open);
+    menu.setAttribute('aria-expanded', open);
+  }
+  menu.onclick = () => {
+    const opening = !nav.classList.contains('visible');
+    toggleMenu(opening);
+    if (opening) nav.querySelector('a').focus({preventScroll:true});
+  };
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false); });
+  document.addEventListener('focusin', e => {
+    if (!nav.contains(e.target) && e.target !== menu) toggleMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('visible')) {
+      toggleMenu(false);
+      menu.focus();
+    }
+  });
 
-    <header>
-        <div class="contenedormenu">
-            <div class="logo"><h1>KLEIN</h1></div>
-             <nav>
-                 <a class="menu" href="">INICIO</a>
-                 <a class="menu" href="#iraconoceme">ACERCA DE</a>
-                 <a class="menu" href="#iraquehago">SERVICIOS</a>
-                 <a class="menu" href="#iraresumen">RESUMEN</a>
-                 <a class="menu" href="#iraportfolio">PORTFOLIO</a>
-                 <a class="menu" href="#iracontacto">CONTACTO</a>
-             </nav>
-       
-                <div class="iconos.redes">
-                     <a class="iconoanimacion" href="https://www.instagram.com/carolinaklein.ok/"><i class="bi bi-instagram"></i></a>
-                     <a class="iconoanimacion" href="https://www.facebook.com/profile.php?id=100055634146727"><i class="bi bi-facebook"></i></a>
-                     <a class="iconoanimacion" href="https://www.behance.net/67ac6448"><i class="bi bi-behance"></i></i></a>
-            
-                </div>
-        </div>
-     
-    </header>
+  const filters = [...document.querySelectorAll('.filters button')];
+  const works = [...document.querySelectorAll('article')];
+  const modal = document.querySelector('dialog');
+  const next = document.querySelector('#next');
+  let selected;
+  const visible = () => works.filter(work => !work.hidden);
+  filters.forEach(button => button.onclick = () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', b === button));
+    works.forEach(work => work.hidden = button !== filters[0] && work.dataset.category !== button.textContent);
+    const total = visible().length;
+    document.querySelector('#count').textContent = total === 1 ? '1 proyecto' : total + ' proyectos';
+  });
+  function openWork(work) {
+    selected = work;
+    modal.querySelector('.category').textContent = work.querySelector('.category').textContent;
+    modal.querySelector('#work').textContent = work.querySelector('.title').textContent;
+    modal.querySelector('#detail').replaceChildren(work.querySelector('template').content.cloneNode(true));
+    next.hidden = visible().length < 2;
+    if (!modal.open) modal.showModal();
+    modal.querySelector('#close').focus({preventScroll:true});
+    modal.scrollTop = 0;
+  }
+  works.forEach(work => work.querySelector('button').onclick = () => openWork(work));
+  next.onclick = () => {
+    const group = visible();
+    openWork(group[(group.indexOf(selected) + 1) % group.length]);
+  };
+  modal.querySelector('#close').onclick = () => modal.close();
+  modal.onclick = event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  };
 
-    <main>
-        <section class="heroinfo">
-           <div class="contenedor1">
-                     <h1 class="titulo1">HOLA! SOY DISEÑADORA GRÁFICA</h1>
-                     <h1 class="titulo2">Y DIPLOMADA EN DISEÑO WEB</h1>
-                     <h2 class="vivoen">Vivo en Argentina</h2>
-        
-                 <div class="seccionuno">
-                    <button><a href="CV-Portfolio - KLEIN.pdf" target="_blank"></a>Mis trabajos</button> 
-                        <div class="contactoyflecha">
-                            <a class="contacto" href="https://github.com/Carolina-A-Klein-ok">Contactame</a>
-                            <a class="iconoflechacontacto" href=""><i class="bi bi-arrow-down-circle"></i></a>
-                        </div>
-                 </div>
-            </div>
-
-             <img src="PNG-FINAL.png" alt="">
-             
-        </section>
-
-
-        <section class="secciondos" id="iraconoceme" >
-            <h3 >Sobre mí</h3>
-            <h2>Conoceme más</h2>
-            <div class="infoseccion2">
-                <div class="infoizquierda">
-                    <h2>Hola! soy <span class="nombre"> Carolina Klein</span></h2>
-                    <p>Soy diseñadora gráfica y creo en la importancia de seguir formándome para dar un mejor servicio a mis clientes. Hago diseño web y me encanta complementar el diseño gráfico  con la programación web! </p>
-                </div>
-                <div class="infoizquierda2">
-                    <spam class="inforedondo">4</spam>
-                    <h2 >Años de <span class="experiencia"> experiencia</span></h1>
-                </div>
-            </div>
-            <div class="tablainfo">
-                <table class="tablaizquierda">
-                    <tr class="tablaarriba">
-                        <td>Nombre:</td>
-                        <td>Mail:</td>
-                        <td>Nacimiento:</td>
-                        <td>Vivo en:</td>
-                    </tr>
-                    <tr class="tablaabajo">
-                        <td>Carolina Klein</td>
-                        <td>carolinaa.klein@gmail.com</td>
-                        <td>16 Septiembre, 1996</td>
-                        <td>Argentina</td>
-                    </tr>
-                </table>
-            </div>
-        </section> 
-           
-        <section class="secciontres" id="iraquehago">
-                <h3>¿Qué hago?</h3>
-                <h2>Formas para acompañarte en tu proyecto</h2>
-                <div class="contquehago">
-                    <div class="contindividual">
-                            <img class="iconoanimacion2" src="SVG3.svg" alt="">
-                            <h4 class="textoquehago">Diseño Gráfico</h2>
-                            <p>Aprovechá un buen diseño estratégico</p>
-                    </div>
-                    <div class="contindividual">
-                            <img  class="iconoanimacion2"src="SVG1.svg" alt="">
-                            <h4 class="textoquehago">Diseño Editorial</h2>
-                            <p>Un buen diseño para tus artículos y libros</p>
-                    </div>
-                    
-                    <div class="contindividual">
-                        <img class="iconoanimacion2" src="SVG4.svg" alt="">
-                        <h4 class="textoquehago">Estudio de estadísticas</h2>
-                        <p>Mejorá tu rendimiento en redes</p>
-                    </div>
-
-                    <div class="contindividual">
-                            <img class="iconoanimacion2" src="SVG5.svg" alt="">
-                            <h4 class="textoquehago">Desarrollo Web</h2>
-                            <p>Ubicate en el mercado actual</p>
-                    </div>
-                    
-                    <div class="contindividual">
-                            <img class="iconoanimacion2" src="SVG6-06-06.svg" alt="">
-                            <h4 class="textoquehago">Diseño Web</h2>
-                            <p>Diseña cómo se verá tu web</p>
-                    </div>
-                
-                    <div class="contindividual">
-                            <img class="iconoanimacion2" src="SVG2.svg" alt="">
-                            <h4 class="textoquehago">Planificador de contenido</h2>
-                            <p>Organizá mejor tus publicaciones</p>
-                    </div>
-                
-                </div>
-                
-        </section>
-
-                
-        <section class="seccioncuatro" id="iraresumen">
-                <h3>Resumen</h3>
-                <h2 >Listado de mi trayecto</h2>
-         <div class="contenedorgeneral">
-                <div class="cont1cv">
-                    <div class="contenedor2cv">   
-                    <h2 class="h2negrita">Estudio</h2>
-                    <div class="contenidovertical">
-                        <div class="linea"></div> 
-                        <div class="textoestudio">  
-                            <h3>Diseñadora Gráfica </h3>
-                            <p>Nivel Superior de la Provincia de Córdoba - 2022</p>
-                           <hr>
-                            <h3>Diplomatura en Desarrollo Web</h3>
-                            <p>UTN - realizando el trabajo final</p>
-                            <hr>
-                            <h3 >Licenciatura en Diseño de Comunicación Visual</h3>
-                            <p>UNR - comenzando el ciclo</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="cont2cv">
-                <div class="contenedor2cv"> 
-                    <h2 class="h2negrita">Experiencia</h2>
-                    <div class="contenidovertical">
-                        <div class="linea"></div>
-                        <div class="textoexperiencia">
-                            <h3>Galería Lápiz </h3>
-                            <p >Diseño gráfico, montaje de cuadros, atención al cliente / 4 meses - 2021</p>
-                            <hr>
-                            <h3 class="titulocv">Pasantía en Estudio Arcade</h3>
-                            <p>Realización de flyers, material corporativo y fotomontajes</p>
-                            <hr>
-                            <h3 class="titulocv">Pasantía en Diario Puntal - Río Cuarto</h3>
-                            <p>Maquetación de Clasificados del diario, realización de flyers y videos publicitarios</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-         </div>
-            
-                <h2 class="h2negrita">Competencias</h2>
-            <div class="cont-b">
-                <div class="contencolumna1">   
-                    <div class="textoalineado">
-                    <p class="textoskills">HTML / CSS</p>
-                    <p class="textoskills">75%</p>
-                    </div>  
-                    <div class="contenedorbarra1"></div>
-                    <div class="barrasola1"></div>
-                    <div class="textoalineado">
-                    <p class="textoskills">Illustrator</p>
-                    <p class="textoskills">90%</p>
-                    </div>  
-                    <div class="contenedorbarra2"></div>
-                    <div class="barrasola2"></div>
-                </div>   
-                <div class="contencolumna2">
-                    <div class="textoalineado">
-                    <p class="textoskills">Indesign</p>
-                    <p class="textoskills">90%</p>
-                    </div>   
-                    <div class="contenedorbarra2"></div>
-                    <div class="barrasola2"></div>
-                    <div class="textoalineado">
-                    <p class="textoskills">Photoshop</p>
-                    <p class="textoskills">80%</p>
-                    </div>
-                    <div class="contenedorbarra3"></div>
-                    <div class="barrasola3"></div>
-                </div>
-            </div>
-            <div class="botoncentralizado">
-            <button class="descargar"> <a href="CV-Portfolio - KLEIN.pdf" target="_blank">Descargar CV</a></button>
-            </div>
-        </section>
-
-        <section class="seccioncinco" id="iraportfolio">
-            <h3>Portfolio</h3>
-            <h2>Mis proyectos más recientes</h2>
-            <h4>Todo</h4>
-            <div class="contenedorfotos">
-                <img src="Libro montaña rusa.jpg" alt="">
-                <img src="libro.jpg" alt="">
-                <img src="pagina diario 3.jpg" alt="">
-                <img src="Estética- TP.jpg" alt="">
-                <img src="mock up coca.jpg" alt="">
-                <img src="fotomontaje vino 3.jpg" alt="">
-            </div>
-        </section>
-        
-        <section class="seccionseis" id="iracontacto">
-           <div class="infocontacto"> 
-                <h1>Pongámonos en contacto</h1>
-                <p>Disfruto mucho de diseñar y empezar nuevos proyectos. Contame con detalle sobre tus inquietudes así podré despejarte dudas y empezar a trabajar... manos a la obra!</p>
-                <h2>Viviendo en:</h2>
-                <p>Río Cuarto, Córdoba - Argentina</p>
-                <h2>A un llamado de distancia:</h2>
-                <p>(0358) 154028178</p>
-                <div class="iconosalineados">
-                    <a  class="iconoanimacion" href="https://www.instagram.com/carolinaklein.ok/"><i class="bi bi-instagram"></i></a>
-                    <a  class="iconoanimacion" href="https://www.facebook.com/profile.php?id=100055634146727"><i class="bi bi-facebook"></i></a>
-                    <a  class="iconoanimacion" href="https://www.behance.net/67ac6448"><i class="bi bi-behance"></i></i></a>
-                    <a  class="iconoanimacion" href="https://www.behance.net/67ac6448"><i class="bi bi-behance"></i></i></a>
-                </div>
-           
-            </div>
-            <div class="infocliente">
-                <h1>Contame tus ideas</h1>
-                <form action="">
-                    <label for="">¿Cómo te llamas?</label>
-                    <input type="text"  required>
-                    <label for="">Dejanos tu correo así hablamos</label>
-                    <input type="email"  required>
-                    <label for="">Contame cómo puedo ayudarte</label>
-                    <input type="text" maxlength="100" required>
-                    <div class="botonyflecha">
-                        <button input="submit">Enviar <a href="">  
-                            <a class="iconoflechacontacto" href=""><i class="bi bi-arrow-right-short"></i></a>
-                        </button>
-                    </div>
-                 </form>
-            </div>
-
-        </section>
-            </main>
-
-
-    <footer>
-
-    </footer>
-
-
-    
+  const copy = document.querySelector('#copy');
+  let reset;
+  copy.onclick = async () => {
+    const address = document.querySelector('.contact a').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(address);
+      copy.textContent = '¡Copiado!';
+    } catch {
+      window.prompt('Copiá mi correo', address);
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => copy.textContent = 'Copiar correo', 2200);
+  };
+</script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+/dist/
+/.wrangler/
+/node_modules/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.zip
+
+# Archivos locales y temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+*.log
+*~
+/backups/
+/respaldos/
+/originales/
