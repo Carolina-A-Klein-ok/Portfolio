@@ -10,8 +10,8 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 // sus enlaces y metadatos antes de actualizar la huella correspondiente.
 const reviewed = {
   'carolina.jpg': '876a55f4d83010136c91a3eb6a9942cd67790e956240009c109850354dbccafe',
-  'Carolina-Klein-CV.pdf': 'd53e04c12dbeb3539ea6d337edbf37823a9f51433494ab8fddecb6dcdc4bfaa0',
-  'Carolina-Klein-Portfolio.pdf': 'eb0980762a77638e61ac99b0537595530aeeb43afbc46f33845adc6f1c8ac0a4'
+  'Carolina-Klein-CV.pdf': '1e084a3eb227a10174bafcc5c92c5276e7e5a43e784b569bb0eaf9eafd1e9acb',
+  'Carolina-Klein-Portfolio.pdf': '0ee3fd54d94965123fc7358591740266c7ce60bae4c6cb7bfe708f4c268a596e'
 };
 const photos = 'aves bolsa estrellas gro interior open papel pendulo rhizoma riva rostros tekne tela'.split(' ').map(n => n+'.jpg');
 const files = new Map();
@@ -31,7 +31,17 @@ new Script(files.get('portfolio.js').toString(), {filename:'portfolio.js'});
 assert(html.includes('action="/api/ticket"'));
 assert.equal((html.match(/class="work"/g) || []).length, 9);
 assert.equal((html.match(/<template>/g) || []).length, 9);
-assert.equal((html.match(/class="frame f/g) || []).length, 5);
+const panels = [...html.matchAll(/<button class="panel" data-id="(\d+)"[^>]*><img [^>]*src="([^"]+)"/g)];
+const works = [...html.matchAll(/<button class="work" data-id="(\d+)" data-servicio="([a-z]+)"[^>]*>\s*<span class="picture"><img [^>]*src="([^"]+)"/g)];
+const services = new Set([...html.matchAll(/<option data-servicio="([a-z]+)">/g)].map(m => m[1]));
+assert.equal(services.size, 7);
+assert.equal(new Set(works.map(w => w[1])).size, 9);
+assert.deepEqual(panels.map(p => p.slice(1)), works.map(w => [w[1], w[3]]), 'El expositor debe seguir el orden del índice');
+for (const [,id,service] of works) {
+  assert(services.has(service), 'Revisar servicio de la obra '+id);
+}
+assert.equal((html.match(/aria-current="true"/g) || []).length, 1);
+assert(!html.includes('CK-DEMO'));
 
 // Entregar los mismos WOFF2 por separado para que se descarguen en paralelo
 // y el navegador pueda reutilizarlos sin bloquear la hoja de estilos.
