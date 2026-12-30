@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Una idea, tres soportes · Laboratorio Klein</title>
+  <meta name="description" content="Probá un nombre, un signo y dos colores en una cubierta, una etiqueta y una publicación. Guardá tu imagen y la ficha editable.">
+  <meta name="theme-color" content="#0a0909">
+  <link rel="canonical" href="https://carolinaklein.com.ar/laboratorio/soportes/">
+  <link rel="icon" href="/marca.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/dm-sans.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/instrument-serif.woff2">
+  <link rel="stylesheet" href="/fuentes.css">
+  <link rel="stylesheet" href="/laboratorio/muestras.css">
+  <script defer src="/efectos.js"></script>
+  <script defer src="soportes.js"></script>
+</head>
+<body class="escuela">
+  <a class="saltar" href="#taller">Ir a la práctica</a>
+  <header class="barra"><a href="/laboratorio/" class="g-firma" aria-label="Laboratorio Klein, inicio"><img src="/marca.svg" alt="" width="32" height="32">Laboratorio <i>Klein</i></a><a class="volver" href="/laboratorio/">Más talleres ↗</a></header>
+  <main id="taller" class="papeleria">
+    <h1>Una idea, <i>tres soportes.</i></h1>
+    <p>Repetí un signo en una tapa, una etiqueta y una publicación. Fijate qué pasa cuando tapás el nombre.</p>
+    <div class="desk">
+      <div class="elegir">
+        <label for="word">Tu palabra</label>
+        <input type="text" id="word" value="Jacinta" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Ej. Jacinta">
+        <fieldset><legend>Signo</legend>
+          <label><input name="shape" type="radio" value="flor" checked><span>Flor</span></label>
+          <label><input name="shape" type="radio" value="estrella"><span>Estrella</span></label>
+          <label><input name="shape" type="radio" value="hoja"><span>Hoja</span></label>
+        </fieldset>
+        <fieldset><legend>Paleta</legend>
+          <label><input name="palette" type="radio" value="sol" checked><span>Sol</span></label>
+          <label><input name="palette" type="radio" value="tinta"><span>Tinta</span></label>
+          <label><input name="palette" type="radio" value="bosque"><span>Bosque</span></label>
+        </fieldset>
+        <label class="ocultar"><input type="checkbox" id="hide"> Tapar el nombre</label>
+      </div>
+      <div class="ver">
+        <canvas id="board" width="1536" height="810" role="img" aria-label="Tres piezas de la misma marca">Una tapa, una etiqueta y una publicación con un mismo signo.</canvas>
+        <p id="question" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="guardar"><button class="accion" type="button" id="save">Guardar imagen ↓</button>
+    <a href="Una-idea-tres-soportes.pdf" download>Descargar ficha editable ↓</a></div>
+    <p id="result" role="status">Tu prueba queda en este dispositivo. Guardala antes de salir.</p>
+  </main>
+  <footer class="pie"><a href="/">← Estudio</a><a href="/laboratorio/brote/">Probar con un señalador ↗</a></footer>
+</body>
+</html>

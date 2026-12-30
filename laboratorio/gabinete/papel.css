@@ -1,0 +1,89 @@
+/* Un pasaporte por navegador. Los sellos se reflejan en todos los puntos de entrada. */
+.g-defs,.g-anuncio,.g-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.g-grano{mix-blend-mode:multiply}
+.g-pasos{display:flex;gap:1.7vw;align-items:center;width:100%;font:500 clamp(16px,1.55vw,36px)/1.12 "DM Sans",Arial,sans-serif;letter-spacing:-.038em;text-decoration:none;color:inherit}
+.g-pasos i{font:inherit;letter-spacing:inherit}
+.g-insignia{width:3.95vw;height:3.95vw;flex:none}
+.g-insignia>use{pointer-events:none;transform-origin:center}
+.g-insignia{pointer-events:all}
+@media screen{
+ @keyframes lk-girar{to{rotate:1turn}}
+ @keyframes lk-reflejo{0%,100%{scale:1}48%{scale:1.36;rotate:12deg}}
+ [data-efectos=si] .g-insignia.g-giro>use,
+ [data-efectos=si] .g-firma:is(:hover,:focus-visible) img,[data-efectos=si] .lkc-escena:has(.lkc-base:hover) .lkc-emblema,
+ [data-efectos=si] #caja:has(.lkc-tocar:is(:hover,:focus-visible)) .lkc-emblema,
+ [data-efectos=si] .g-sobre.lk-abierto:is(:hover,:focus-visible) .lkso-emblema{
+   animation:lk-girar .82s cubic-bezier(.22,.64,.18,1)!important}
+ [data-efectos=si] .g-pasos:is(:hover,:focus-visible) .g-reciente .g-tramo:after{animation:lk-reflejo .55s ease-in-out!important}
+ @keyframes lk-batir{0%,100%{rotate:0deg}18%,62%{rotate:12deg}39%,81%{rotate:-19deg}}
+ @keyframes lk-balancear{0%,100%{rotate:0deg}33%{rotate:2.8deg}68%{rotate:-1.8deg}}
+ @keyframes lk-alzar{50%{translate:2px -8px;rotate:7deg}}
+ @keyframes lk-brillar{0%,100%{scale:1}24%{scale:.5;opacity:.54}58%{scale:1.32;fill:#e6ad50}}
+ [data-efectos=si] :is(.g-sobre.lk-abierto,.lkc-a,.ga-naipes,.lm-solapa):is(:hover,:focus-visible) .lk-ala{animation:lk-batir .8s ease-in-out!important}
+ [data-efectos=si] :is(.g-sobre.lk-abierto,.lkc-a,.ga-naipes):is(:hover,:focus-visible) .lk-aleta{animation:lk-batir .8s 45ms ease-in-out!important}
+ [data-efectos=si] .g-sobre.lk-abierto:is(:hover,:focus-visible) .lk-hilo{animation:lk-balancear .92s ease-in-out!important}
+ [data-efectos=si] .g-sobre.lk-abierto:is(:hover,:focus-visible) .lk-plumita{animation:lk-alzar .92s ease-in-out!important}
+ [data-efectos=si] :is(.g-sobre.lk-abierto,.lkc-a,.ga-naipes):is(:hover,:focus-visible) .lk-chispa{transform-origin:0 0;animation:lk-brillar .57s ease-in-out!important}
+ [data-efectos=si] :is(.g-sobre.lk-abierto,.lkc-a,.ga-naipes) .lk-estrella+.lk-estrella .lk-chispa{animation-delay:.17s!important}
+}
+.g-titulo-pasos{display:flex;align-items:center;gap:1vw}
+.g-titulo-pasos strong{font-weight:670;letter-spacing:-.045em;white-space:nowrap}
+.g-tramos{display:flex;gap:1vw;align-items:start;flex:1}
+.g-etapa{flex:1;display:flex;flex-direction:column;gap:.88em;min-width:0}
+.g-tramo{position:relative;height:clamp(4px,.52vw,10px);background:currentColor;opacity:.43;border-radius:5px}
+.g-obtenida .g-tramo{background:linear-gradient(100deg,#ae772c,#f8e6b5 28%,#c79951 59%,#f8e6b5 82%,#d99b40);opacity:1;box-shadow:inset 0 0 1.5px #99651c}
+.g-obtenida .g-tramo:before{content:'';position:absolute;inset:0;background:url('./grano.jpg');opacity:.6;mix-blend-mode:soft-light;border-radius:inherit}
+.g-reciente .g-tramo:after,.g-destello-ef{position:absolute;content:'';right:0;top:50%;translate:50% -50%;height:1.66em;width:1.66em;background:radial-gradient(circle,#fff 9%,#ffdf9f 31%,#e6a44c 67%);clip-path:polygon(50% 0,54% 37%,60% 45%,100% 50%,60% 54%,54% 61%,50% 100%,46% 61%,40% 54%,0 50%,40% 46%,46% 37%);pointer-events:none}
+.g-destello-ef{z-index:4;top:8%;right:8%;height:2em;width:2em}
+.g-tramo:has(.g-destello-ef){z-index:2}
+.g-tramo>.g-destello-ef{top:50%;right:0}
+.g-reciente .g-tramo{filter:drop-shadow(0 0 5px #d69a3d44)}
+.g-etapa:nth-child(2) .g-etiqueta{text-align:center}
+.g-etapa:nth-child(3) .g-etiqueta{text-align:right}
+.g-reciente .g-etiqueta{font-weight:740}
+.g-pasos:is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete){font-size:clamp(17px,1.86vw,39px)}
+:is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-titulo-pasos{display:block;position:relative;min-width:37%;padding-left:2vw}
+:is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-titulo-pasos:before{content:'';position:absolute;inset:8% auto 8% 0;width:1px;background:currentColor}
+:is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-titulo-pasos strong{font-size:1.79em;letter-spacing:-.067em;font-weight:650}
+:is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-titulo-pasos i{font:italic 400 1.24em/.85 "Instrument Serif",serif;color:#be0025;letter-spacing:-.038em}
+.g-pasos-gabinete .g-titulo-pasos i{color:#f7dda9}
+:is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-num{display:block;margin-top:.2em;font-weight:440}
+.g-pasos-sobre{justify-content:space-between}
+.g-pasos-sobre .g-tramos{flex:0 0 33%;margin-right:10%}
+.g-pasos-sobre .g-titulo-pasos strong{font-weight:520}
+.g-pasos-sobre .g-reciente .g-tramo:after{width:1.05em;height:1.05em}
+.g-pasos-practica{display:block}
+.g-pasos-practica .g-titulo-pasos{display:block}
+.g-pasos-practica .g-titulo-pasos strong{display:block;font-size:1.77em;font-weight:760}
+.g-pasos-practica .g-num{display:block;margin:.32em 0 1.4em;font-size:1.22em;color:#d1ccca}
+.g-pasos-practica .g-tramo{border-radius:1px}
+.g-pasos-premio{flex-direction:column;justify-content:center;gap:1.58vw;font-size:clamp(15px,1.38vw,34px)}
+.g-pasos-premio .g-num:before{content:' · ';margin-right:1vw}
+.g-pasos-premio .g-tramos{flex:auto;width:min(100%,25.6vw);gap:.7vw}
+.g-pasos-premio .g-insignia{width:4.6vw;height:4.6vw;filter:drop-shadow(1px 1px 12px #d9b7523b)}
+.g-pasos-premio .g-tramo{height:.45em;border-radius:2px}
+.g-pasos:hover .g-titulo-pasos strong{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+.g-volatil main:before,.g-volatil #regalo:before{content:'Tu navegador bloqueó el guardado. Descargá tu pieza antes de salir.';display:block;text-align:center;font-size:16px;line-height:1.4;padding:10px;background:#f8e6b5;color:#4a2914}
+body.autora.g-volatil main:before{display:none}
+@media(max-width:760px){
+ .g-pasos{gap:14px;font-size:16px;letter-spacing:-.03em}
+ .g-insignia{width:32px;height:32px}
+ .g-pasos:is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete){display:grid;grid-template-columns:auto 1fr;gap:14px;padding:20px 0;font-size:15px}
+ :is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-titulo-pasos{padding-left:13px}
+ :is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-titulo-pasos strong{font-size:clamp(23px,6.4vw,32px)}
+ :is(.g-pasos-inicio,.g-pasos-taller,.g-pasos-gabinete) .g-tramos{grid-column:1/-1}
+ .g-pasos-sobre,.g-pasos-normal{display:grid;grid-template-columns:1fr auto;padding-block:16px}
+ .g-pasos-normal .g-titulo-pasos{grid-column:1/-1;justify-content:space-between}
+ .g-pasos-sobre .g-tramos,.g-pasos-normal .g-tramos{grid-row:2;grid-column:1/-1;margin:0}
+ .g-pasos-practica .g-titulo-pasos{display:flex;align-items:center;justify-content:space-between}
+ .g-pasos-practica .g-titulo-pasos strong{font-size:clamp(18px,5.2vw,28px)}
+ .g-pasos-practica .g-num{font-size:clamp(14px,4vw,20px);margin:0}
+ .g-pasos-practica .g-tramos{margin-top:15px}
+ .g-pasos-premio{gap:15px}
+ .g-pasos-premio .g-insignia{width:55px;height:55px}
+ .g-pasos-premio .g-tramos{width:min(68vw,290px)}
+ .g-tramos,.g-pasos.g-pasos-premio .g-tramos{gap:10px}
+ .g-etapa{gap:10px}
+ .g-etiqueta{font-size:14px}
+}
+[data-efectos=no] .g-destello-ef{display:none}

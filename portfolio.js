@@ -34,7 +34,7 @@ const panels = all('.panel');
 const hero = $('.hero');
 const studio = $('#studio');
 const light = $('#light');
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const conEfectos = () => document.documentElement.dataset.efectos === 'si';
 const visible = () => works.filter(work => !work.hidden);
 const titleOf = work => work.querySelector('.projectname').textContent;
 const loop = (i, size) => (i % size + size) % size;
@@ -74,7 +74,7 @@ works.forEach(work => work.onclick = () => openWork(work, visible()));
 // El retrato se mueve apenas con el cursor. Sin movimiento en táctil o con movimiento reducido.
 const cover = $('.cover');
 cover.onpointermove = event => {
-  if (event.pointerType !== 'mouse' || !motion.matches) return;
+  if (event.pointerType !== 'mouse' || !conEfectos()) return;
   const rect = cover.getBoundingClientRect();
   cover.style.setProperty('--x', ((event.clientX - rect.left) / rect.width - .5).toFixed(3));
   cover.style.setProperty('--y', ((event.clientY - rect.top) / rect.height - .5).toFixed(3));
@@ -85,7 +85,7 @@ cover.onpointerleave = () => {
 };
 
 function reveal(element) {
-  if (motion.matches) element.animate(
+  if (conEfectos()) element.animate(
     [{opacity:0, translate:'0 7px'}, {opacity:1, translate:'0 0'}],
     {duration:290, easing:'ease-out'}
   );

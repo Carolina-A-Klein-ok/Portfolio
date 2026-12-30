@@ -1,0 +1,136 @@
+#inmersiva{inset:0;margin:auto;max-width:none;max-height:none;width:100vw;height:100dvh;padding:0;background:#0b0a0b;border:0;color:#fcfaf7}
+#inmersiva[open] #proyectar{width:100%;height:100%}
+.entrada,.curso-grid,.cierre{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,28%);gap:clamp(32px,4.3vw,106px)}
+.entrada{align-items:end;padding:clamp(25px,3vw,48px) 0 32px}
+.entrada h1{font-size:clamp(46px,5vw,94px);margin:15px 0 0}
+.entrada h1 em{display:inline;margin-left:.065em}
+.entrada p,.cierre p{font-size:clamp(16px,1.32vw,21px);text-wrap:pretty;letter-spacing:-.025em}
+.entrada a,.simple,.debajo a,#espacio a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;font-weight:670}
+.entrada p{max-width:32ch}
+#proyectar{background:#0b0a0b;color:#fcfaf7;border:1px solid var(--line);scroll-margin-top:20px}
+#proyectar:focus{outline:none}
+#proyectar :focus-visible{outline-color:#ff8290}
+#proyectar button:hover,#proyectar a:hover{color:#ff8290}
+.escena{display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+#pelicula{width:100%;height:auto;display:block;aspect-ratio:1920/900}
+#pie{margin:0 auto;display:flex;align-items:center;justify-content:center;text-align:center;width:95%;max-width:49ch;white-space:pre-line;font-weight:640;line-height:1.2;font-size:clamp(16px,1.65vw,30px);min-height:3.65em;padding:8px 0;letter-spacing:-.02em}
+.controles{padding:0 clamp(12px,1.7vw,30px) 16px}
+#posicion{display:block;width:100%;margin:0 0 4px;height:27px;accent-color:#f20025;cursor:pointer}
+.acciones,.grupo,.debajo,.linea{display:flex;align-items:center}
+.acciones{gap:clamp(10px,1.6vw,30px)}
+.red{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:50px;color:#fff;background:var(--action);font-weight:680;font-size:15px}
+.red:hover,#proyectar .red:hover{background:#99001a;color:white}
+#play{min-width:136px;background:#c60020}
+#play svg{width:17px;height:17px;fill:currentColor}
+#tiempo{font-size:clamp(13px,1vw,17px);font-variant-numeric:tabular-nums;color:#e5dfdf}
+.grupo{margin-left:auto}
+.grupo button,#agrandarClase{min-width:43px;height:44px}
+#agrandarClase{width:auto;margin:0}
+#ritmo{border:0;background:#222122;color:#fff;font:640 15px "DM Sans",sans-serif;padding:0 7px;height:38px;border-radius:5px;cursor:pointer}
+#espacio{padding:15px 22px;border-top:1px solid #fcfaf73b;font-size:16px;line-height:1.55;color:white}
+#espacio strong{color:#ff8290}
+#espacio a{margin-right:4px}
+.debajo{gap:16px 32px;flex-wrap:wrap;margin-top:12px;justify-content:space-between;font-size:14px}
+.debajo label{display:inline-flex;align-items:center;gap:9px;min-height:42px;cursor:pointer}
+#detener{width:18px;height:18px;accent-color:var(--action);margin:0;flex:none}
+.linea,.debajo{justify-content:space-between}
+.linea{border-bottom:1px solid var(--line);padding:0 0 18px}
+.linea h2{font-size:clamp(26px,2.3vw,43px);font-weight:680;letter-spacing:-.05em;line-height:1.12}
+#capitulos{display:block;margin:0}
+#capitulos button{width:100%;display:grid;grid-template-columns:43px 1fr 18px;text-align:left;font-size:clamp(14px,1.13vw,20px);padding:12px 0;min-height:clamp(48px,4.4vw,83px);gap:clamp(10px,1vw,20px);border-bottom:1px solid var(--line);font-weight:560;line-height:1.16}
+#capitulos button small{letter-spacing:0;color:var(--mute);font-size:13px;font-weight:510;font-variant-numeric:tabular-nums}
+#capitulos button[aria-current=true],#capitulos button[aria-current=true] small{color:var(--focus);font-weight:740}
+#capitulos button[aria-current=true]::after{content:'●';text-align:right;font-size:14px}
+aside p{color:var(--mute);font-size:14px;line-height:1.48;max-width:45ch;margin:19px 0 0}
+#guion{margin:clamp(30px,5vw,76px) 0 0;border-block:1px solid var(--line);scroll-margin-top:24px}
+#guion summary{font-size:clamp(21px,2vw,32px);padding:21px 0;font-weight:650;letter-spacing:-.04em;display:flex;justify-content:space-between;list-style:none}
+#guion summary:after{content:'+'}
+#guion[open] summary:after{content:'−'}
+#texto section{display:grid;grid-template-columns:29% 1fr;gap:20px;padding:27px 0;border-top:1px solid var(--subtle)}
+#texto h3{font-size:18px;letter-spacing:-.025em}
+#texto h3 button{display:block;color:var(--focus);margin-top:14px;font-weight:600;text-align:left;font-size:15px;min-height:33px}
+#texto p{max-width:69ch;font-size:clamp(17px,1.37vw,23px);line-height:1.57}
+.cierre{padding-block:clamp(42px,6vw,105px);align-items:center;grid-template-columns:1fr minmax(333px,41%)}
+.cierre h2{font-size:clamp(49px,6.25vw,109px);line-height:.95;font-weight:640;letter-spacing:-.08em}
+.cierre h2 em{display:block}
+.cierre a{margin:19px 14px 0 0;font-size:15px}
+.cierre .simple{display:inline-block}
+:is(#proyectar:fullscreen,#inmersiva[open] #proyectar){display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;border:0;max-width:none;padding:0}
+:is(#proyectar:fullscreen,#inmersiva[open] #proyectar) .escena{flex:1;min-height:0;width:100%}
+:is(#proyectar:fullscreen,#inmersiva[open] #proyectar) canvas{height:100%;min-height:0;flex-shrink:1;object-fit:contain}
+:is(#proyectar:fullscreen,#inmersiva[open] #proyectar) .controles{width:min(1600px,100%);flex:none}
+:is(#proyectar:fullscreen,#inmersiva[open] #proyectar) #pie{font-size:clamp(17px,2.2vw,39px);flex:none}
+:is(#proyectar:fullscreen,#inmersiva[open] #proyectar) #espacio{flex:none}
+@media(min-width:1031px) and (max-height:765px){
+ .entrada{padding:18px 0 20px}
+ .entrada h1{font-size:clamp(39px,4.1vw,53px);margin-top:9px}
+ header{height:57px}
+ #pie{min-height:3em}
+ .controles{padding-bottom:10px}
+}
+@media(max-width:1030px){
+ .entrada,.curso-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .entrada{gap:14px;padding:25px 0}
+ .entrada p{max-width:none}.entrada h1{font-size:clamp(35px,7.1vw,68px)}
+ .curso-grid{gap:38px}.linea{padding-bottom:13px}
+ #capitulos button{font-size:17px}
+ #pie{font-size:clamp(17px,2.5vw,25px)}
+ aside p{max-width:none}
+}
+@media(max-width:680px){
+ .cierre,#texto section{grid-template-columns:1fr;gap:20px}
+ #capitulos button{font-size:16px}
+ .debajo{gap:8px 15px;margin-top:12px;font-size:14px}
+ .entrada{padding:22px 0 18px}
+ .entrada .sello{font-size:10px;letter-spacing:.055em}
+ .entrada h1{font-size:clamp(29px,7.8vw,59px)}
+ .entrada p{font-size:15px;line-height:1.34}
+ #pie{font-size:clamp(15px,3.87vw,18px);min-height:4.6em}
+ .acciones{gap:4px;justify-content:space-between}
+ .grupo{margin-left:0}
+ #play{min-width:44px;height:44px;min-height:44px;padding:0}
+ #play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #ritmo{font-size:13px;padding:0 1px;max-width:62px;height:38px}
+ .grupo button,#agrandarClase{min-width:38px}
+ #tiempo{font-size:12px}
+ .controles{padding:0 9px 10px}#posicion{margin-bottom:2px}
+ .curso-grid{gap:27px}
+ #texto section{gap:9px}
+ #texto h3 button{margin:4px 0 0}
+ #espacio{padding:12px;font-size:14px}
+}
+@media(max-width:387px){
+ #tiempo{font-size:11px}
+ #play,.grupo button,#agrandarClase{min-width:32px;height:37px;min-height:35px}
+ .acciones{gap:1px}#play{width:35px}
+ #ritmo{max-width:54px;font-size:12px}
+ #pie{white-space:normal;min-height:5em}
+ .controles{padding-inline:6px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ :is(#proyectar:fullscreen,#inmersiva[open] #proyectar) #pie{font-size:15px;min-height:2.7em;padding:2px 0}
+ :is(#proyectar:fullscreen,#inmersiva[open] #proyectar) .controles{padding-bottom:3px}
+ :is(#proyectar:fullscreen,#inmersiva[open] #proyectar) #posicion{height:20px;margin:0}
+ :is(#proyectar:fullscreen,#inmersiva[open] #proyectar) .red{min-height:35px}
+ :is(#proyectar:fullscreen,#inmersiva[open] #proyectar) #espacio{padding:4px;font-size:13px}
+}
+
+/* Autora · Papel de trabajo */
+@media screen {
+:root[data-tema=autora] .entrada .sello:has(+ h1) {
+   display:flex; font-size:11px; letter-spacing:.055em; margin-bottom:10px; text-wrap:balance;
+ }
+ :root[data-tema=autora] .entrada .sello i {display:none}
+ :root[data-tema=autora] .entrada h1 {font-size:clamp(34px,min(4.8vw,8vh),82px)}
+ :root[data-tema=autora] .entrada p {font-size:clamp(16px,1.17vw,20px);line-height:1.48}
+ :root[data-tema=autora] #proyectar {color-scheme:dark; --focus:#ff93a3; border-color:transparent}
+ :root[data-tema=autora] #capitulos button {border-bottom:0; font-size:clamp(15px,1.14vw,18px)}
+ :root[data-tema=autora] #capitulos button:hover {text-decoration:underline;text-underline-offset:.23em}
+ :root[data-tema=autora] #guion {border-color:var(--subtle)}
+ :root[data-tema=autora] #guion summary {border:0;font-size:clamp(20px,1.8vw,28px)}
+ :root[data-tema=autora] .cierre h2 {font-size:clamp(34px,4vw,65px);letter-spacing:-.06em;line-height:1}
+ :root[data-tema=autora] .cierre h2 em {color:var(--accent);display:inline;line-height:1}
+ @media (max-width:1030px) {
+   :root[data-tema=autora] .entrada h1 {font-size:clamp(32px,6.1vw,58px)}
+ }
+}

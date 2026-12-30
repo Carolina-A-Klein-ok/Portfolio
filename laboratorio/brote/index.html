@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-AR" data-tema="autora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Diseñá un señalador con una forma que se repite. Práctica de identidad visual para hacer en quince minutos.">
+<link rel="canonical" href="https://carolinaklein.com.ar/laboratorio/brote/">
+<link rel="icon" href="/marca.svg">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Un señalador para Brote · Práctica de 15 minutos · Laboratorio Klein</title>
+<link rel="stylesheet" href="../../fuentes.css">
+<link rel="stylesheet" href="/laboratorio/lectura.css">
+<link rel="stylesheet" href="brote.css">
+<script defer src="piezas.js"></script>
+<script defer src="brote.js"></script>
+</head>
+<body>
+<a class="salto" href="#paso">Ir a la práctica</a>
+<header>
+ <a id="inicio" href="/laboratorio/" target="_blank" rel="noopener noreferrer" class="logo"><i aria-hidden="true"></i>Laboratorio <em>Klein</em></a>
+ <span class="curso">Un señalador para Brote <b>/</b> 15 minutos</span>
+ <button id="proyectar" aria-pressed="false">Pantalla completa ↗</button>
+</header>
+<main>
+ <noscript>Activá JavaScript para usar esta práctica gratuita.</noscript>
+ <div class="rumbo">
+  <div>
+   <span class="sello"><i aria-hidden="true"></i><span id="tramo"></span></span>
+   <div id="recorrido" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div id="reloj">
+   <span role="timer" aria-label="Tiempo de este paso" id="tiempo"></span>
+   <button id="contar" class="borde">Iniciar reloj</button>
+   <button id="reiniciar" aria-label="Reiniciar el reloj de este paso" title="Reiniciar el reloj de este paso">↺</button>
+  </div>
+ </div>
+ <div class="escena" id="escena">
+  <div class="imagen">
+   <canvas id="piezas" width="1200" height="714" role="img" aria-label="Tres piezas de una marca ficticia con el nombre cubierto"></canvas>
+   <div id="editor" hidden>
+    <div class="soporte">
+     <canvas id="papel" width="600" height="1800" tabindex="0" role="application" aria-describedby="teclas">Señalador editable. Usá las herramientas y las flechas para ubicar tus trazos.</canvas>
+    </div>
+    <div id="instrumentos">
+     <div class="familia"><h2>Herramienta</h2><div id="herramientas" role="group" aria-label="Herramienta"></div></div>
+     <div class="familia"><h2 id="tono">Tinta</h2><div id="tintas" role="group" aria-label="Color de la tinta"></div></div>
+     <div class="familia"><h2>Tamaño</h2><div class="fila" id="tamanos" role="group" aria-label="Tamaño del trazo o el sello"></div></div>
+     <div class="fila"><button class="borde" id="girar">Girar 45°</button><button class="borde" id="fondo">Cambiar papel</button></div>
+     <div class="fila"><button class="borde" id="deshacer">Deshacer</button><button class="borde" id="rehacer">Rehacer</button></div>
+    </div>
+   </div>
+   <div id="revision" hidden>
+    <canvas id="resultado" width="600" height="1800" role="img" aria-label="Tu señalador"></canvas>
+    <p id="sinDibujo" hidden>El papel está en blanco. Volvé un paso para dibujar.</p>
+   </div>
+   <p class="pie" id="pie"></p>
+  </div>
+  <div class="guia">
+   <h1 id="paso" tabindex="-1" aria-live="polite"></h1>
+   <div id="observa">
+    <p>¿Qué te hace pensar que estas tres piezas podrían pertenecer a la misma marca? ¿Qué te hace dudar?</p>
+    <p class="pregunta">¿Cuál apartarías para mirarla mejor?</p>
+    <div class="fila opcionesB" id="elige" role="group" aria-label="Elegí una pieza">
+     <button>A · Tapa</button><button>B · Etiqueta</button><button>C · Redes</button><button>Tengo dudas</button>
+    </div>
+    <label class="privado">¿Qué viste primero?<textarea rows="2" maxlength="250" id="observacion" autocomplete="off"></textarea></label>
+   </div>
+   <div id="descubre" hidden>
+    <p>La C tiene un brote. Las otras dos tienen una flor. El naranja se repite y la silueta cambia.</p>
+    <p class="pregunta">¿Qué querés que se reconozca primero?</p>
+    <div id="signos" class="fila opcionesB" role="group" aria-label="Elegí un signo para las tres piezas"><button>La flor</button><button>El brote</button></div>
+    <p class="breve">En el siguiente paso vas a probar el signo elegido en los tres soportes.</p>
+   </div>
+   <div id="etiqueta" hidden>
+    <p id="cambio"></p>
+    <div class="fila opcionesB" id="contextos" role="group" aria-label="Dónde mirar la etiqueta"><button>Conjunto</button><button>Regalo</button><button>Tienda</button></div>
+    <div id="comparar" hidden>
+     <p class="pregunta">¿En cuál encontrás antes el signo?</p>
+     <div class="fila opcionesB" id="escoger" role="group" aria-label="Elegí una etiqueta para esta vista"><button>Signo chico</button><button>Signo grande</button></div>
+    </div>
+    <p id="preferencias" class="breve" role="status"></p>
+   </div>
+   <div id="regla" hidden>
+    <p>¿Qué dos cosas se mantienen? ¿En qué te diste permiso para cambiar?</p>
+    <div class="fila"><button id="tapado" class="borde" aria-pressed="false">Tapar el nombre</button></div>
+    <div class="privado">
+     <label>Primera constante<input type="text" id="constante1" maxlength="250" autocomplete="off"></label>
+     <label>Segunda constante<input type="text" id="constante2" maxlength="250" autocomplete="off"></label>
+     <label>Qué cambié y por qué<textarea rows="2" id="variacion" maxlength="250" autocomplete="off"></textarea></label>
+    </div>
+   </div>
+   <div id="hacer" hidden>
+    <p>Dibujá un señalador para la misma libreta. Tenés tres minutos. Un boceto alcanza.</p>
+    <p class="breve" id="accion">Deslizá el lápiz sobre el papel o elegí un sello y tocá donde lo quieras poner.</p>
+    <details>
+     <summary>Cómo dibujar con teclado</summary>
+     <p class="breve" id="teclas">Llegá al papel con Tab. Mové la cruz con las flechas. Con Mayús avanzás más rápido. Espacio apoya o levanta el lápiz y también estampa. Escape levanta la punta. Tab te lleva a las herramientas.</p>
+    </details>
+    <label class="privado">¿Qué decisión respetaste?<textarea rows="2" id="decision" maxlength="250" autocomplete="off"></textarea></label>
+   </div>
+   <div id="cierre" hidden>
+    <p>¿Qué se reconoce al verlo solo? ¿Qué cambiarías si lo vieras más chico?</p>
+    <div class="fila">
+     <button class="borde" id="alejar" aria-pressed="false">Ver en miniatura</button>
+     <button class="borde" id="png">Descargar PNG ↓</button>
+    </div>
+    <p class="breve">El PNG contiene solo tu dibujo. Para imprimirlo, elegí 5 × 15 cm.</p>
+    <p class="breve privado">Guardá el PNG para ver tu pieza terminada. Descargá la copia editable para seguir trabajando otro día.</p>
+    <p class="pregunta">¿En qué pieza de tu trabajo probarías esto mañana?</p>
+    <label class="privado">Mi próxima prueba<textarea rows="2" id="manana" maxlength="250" autocomplete="off"></textarea></label>
+   </div>
+   <nav aria-label="Recorrer los seis pasos"><button id="anterior" class="borde">← Atrás</button><button id="siguiente" class="principal">Siguiente →</button></nav>
+  </div>
+ </div>
+ <section class="archivo privado" id="archivo" aria-labelledby="tituloArchivo">
+  <div>
+   <h2 id="tituloArchivo">Guardá <em>tu práctica<span>.</span></em></h2>
+   <p class="breve">Al cerrar o recargar se pierde lo que hiciste. Tu copia JSON sin clave incluye el dibujo, tus elecciones y notas. Abrila acá para seguir. Evitá escribir datos personales.</p>
+  </div>
+  <div class="fila"><button class="borde" id="guardar">Guardar copia ↓</button><button class="borde" id="abrir">Abrir copia ↑</button><input type="file" id="copia" accept="application/json,.json" hidden></div>
+ </section>
+ <details class="privado ayuda">
+  <summary>Cómo usar el taller a solas o en grupo</summary>
+  <p>El recorrido dura unos 15 minutos. El reloj es opcional y se reinicia en cada paso. No cambia de pantalla por su cuenta. Podés pensar la respuesta, decirla o escribirla en privado.</p>
+  <p>«Pantalla completa» oculta los campos privados. Compartí solo esa vista. Salí con el mismo botón y dejá de compartir antes de volver a tus notas. Los enlaces abren otra pestaña.</p>
+ </details>
+</main>
+<footer>Laboratorio Klein · Taller gratuito <a class="mesa" href="/laboratorio/" target="_blank" rel="noopener noreferrer">Más talleres ↗</a></footer>
+<div id="estado" role="status" aria-atomic="true"></div>
+<div id="cursor" class="oculto" role="status"></div>
+</body>
+</html>

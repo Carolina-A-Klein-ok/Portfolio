@@ -287,6 +287,6 @@ dialog[open]{animation:reveal .38s var(--ease)}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .portrait img{transform:none}
- *,*:before,*:after{animation:none!important;transition:none!important}
+ html:not([data-efectos=si]) .portrait img{transform:none}
+ html:not([data-efectos=si]) *,html:not([data-efectos=si]) *:before,html:not([data-efectos=si]) *:after{animation:none!important;transition:none!important}
 }

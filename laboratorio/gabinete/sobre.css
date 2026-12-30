@@ -1,0 +1,80 @@
+.lkso-sobre {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  overflow:visible;
+  isolation:isolate;
+  pointer-events:none;
+}
+.lkso-grano {mix-blend-mode:multiply}
+.lkso-paquete {
+  transform:translateY(-115px);
+  transition:transform 375ms cubic-bezier(.28,.03,.22,1);
+}
+.lkso-fondo,.lkso-tapa {
+  transform-box:view-box;
+  transform-origin:450px 325px;
+}
+.lkso-fondo {
+  transform:scaleY(0);
+  transition:transform 155ms 105ms cubic-bezier(.55,0,.9,.55);
+}
+.lkso-tapa {
+  transform:scaleY(-1);
+  transition:transform 125ms 260ms cubic-bezier(.09,.49,.2,1);
+}
+.lkso-carta {
+  transform-box:view-box;
+  transform-origin:154px 161px;
+  transform:translate(-33px,208px) rotate(7.2deg);
+  transition:transform 208ms cubic-bezier(.45,0,.75,.84);
+}
+.lkso-entero {opacity:1;transition:opacity 35ms 345ms}
+.lkso-roto {opacity:0;transition:opacity 35ms 345ms}
+.lkso-pedazo,.lkso-miga1,.lkso-miga2,.lkso-miga3 {
+  transition:transform 160ms 195ms ease-in;
+}
+.lkso-pedazo {transform:translate(-15px,-2px) rotate(-8deg)}
+.lkso-miga1 {transform:translate(-31px,4px) rotate(9deg)}
+.lkso-miga2 {transform:translate(-29px,-26px) rotate(10deg)}
+.lkso-miga3 {transform:translate(-4px,-43px) rotate(3deg)}
+.lk-abierto .lkso-paquete {transform:none}
+.lk-abierto .lkso-tapa {
+  transform:scaleY(0);
+  transition:transform 112ms 42ms cubic-bezier(.5,0,.92,.6);
+}
+.lk-abierto .lkso-fondo {
+  transform:scaleY(1);
+  transition:transform 165ms 154ms cubic-bezier(.1,.44,.19,1);
+}
+.lk-abierto .lkso-carta {
+  transform:translate(0,0) rotate(0);
+  transition:transform 222ms 173ms cubic-bezier(.14,.46,.18,1);
+}
+.lk-abierto .lkso-entero {opacity:0;transition:opacity 30ms}
+.lk-abierto .lkso-roto {opacity:1;transition:opacity 30ms}
+.lk-abierto :is(.lkso-pedazo,.lkso-miga1,.lkso-miga2,.lkso-miga3) {
+  transform:translate(0,0) rotate(0);
+  transition:transform 255ms cubic-bezier(.08,.7,.23,1.1);
+}
+.lk-abierto .lkso-miga3 {transition-duration:313ms}
+.lk-abierto.lk-otra .lkso-relevo {
+  transform-box:view-box;
+  transform-origin:450px 490px;
+  animation:lkso-relevo 340ms both;
+}
+.lk-abierto.lk-otra .lkso-tinta {animation:lkso-cambio 340ms both}
+@keyframes lkso-cambio {
+  0%, 29%, 71%, 100% {opacity:1}
+  45%, 55% {opacity:0}
+}
+@keyframes lkso-relevo {
+  0% {transform:none;animation-timing-function:cubic-bezier(.5,0,.8,.57)}
+  47% {transform:translate(-10px,248px) rotate(6deg)}
+  53% {transform:translate(15px,248px) rotate(10deg);animation-timing-function:cubic-bezier(.18,.62,.23,1)}
+  100% {transform:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  html:not([data-efectos=si]) .lkso-sobre :is(g,.lkso-tinta) {transition:none!important;animation:none!important}
+}

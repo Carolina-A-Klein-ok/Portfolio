@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-AR" data-tema="autora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dibujá una pera diez veces, desde una línea continua hasta el collage. Una clase gratuita de exploración visual de Carolina Klein.">
+<link rel="canonical" href="https://carolinaklein.com.ar/laboratorio/clases/pera/">
+<link rel="icon" href="/marca.svg">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Una pera, diez comienzos · Laboratorio Klein</title>
+<link rel="stylesheet" href="/fuentes.css">
+<link rel="stylesheet" href="/laboratorio/lectura.css">
+<link rel="stylesheet" href="../reproductor.css">
+<script defer src="../clase.js"></script>
+<script defer src="../gestos.js"></script>
+<script defer src="../escenas.js"></script>
+<script defer src="../reproductor.js"></script>
+</head>
+<body>
+<a class="salto" href="#proyectar">Ir a la clase</a>
+<header>
+ <a id="inicio" href="/laboratorio/" class="logo"><i aria-hidden="true"></i>Laboratorio <em>Klein</em></a>
+ <span class="curso">Curso 01 <b>/</b> Encontrá tu lenguaje visual</span>
+ <a id="mesa" href="/laboratorio/#clases" class="mesa">Más clases <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+ <div class="entrada">
+  <div>
+   <span class="sello"><i aria-hidden="true"></i> A1 &nbsp; / &nbsp; CLASE ANIMADA SIN AUDIO &nbsp; · &nbsp; 04:20</span>
+   <h1>Una pera, <em>diez comienzos<span>.</span></em></h1>
+  </div>
+  <p>Buscá una fruta, un lápiz y papel. Probá diez formas de dibujar el mismo objeto.</p>
+ </div>
+ <noscript>Para reproducir la clase y leer los ocho capítulos, habilitá JavaScript en esta página.</noscript>
+ <div class="curso-grid">
+  <div>
+   <section id="proyectar" aria-label="Clase con dibujos animados y subtítulos" tabindex="-1">
+    <div class="escena">
+     <canvas id="pelicula" width="1920" height="900" role="img" aria-label="Una pera en línea y una pera hecha con puntos" aria-describedby="pie"></canvas>
+     <p id="pie" aria-live="off">Elegí reproducir o avanzá frase por frase.</p>
+    </div>
+    <div class="controles">
+     <input id="posicion" aria-label="Posición de la clase" type="range" min="0" max="260" step=".1" value="0">
+     <div class="acciones">
+      <button id="play" class="red" aria-keyshortcuts="Space"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="forma" d="M6 4L20 12L6 20Z"/></svg><span id="verbo">Reproducir</span></button>
+      <span id="tiempo" aria-live="off">00:00 / 04:20</span>
+      <span class="grupo">
+       <button id="antes" title="Frase anterior" aria-label="Frase anterior" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4V20M19 4L8 12L19 20Z"/></svg></button>
+       <button id="despues" title="Frase siguiente" aria-label="Frase siguiente" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4V20M5 4L16 12L5 20Z"/></svg></button>
+      </span>
+      <select id="ritmo" aria-label="Velocidad de reproducción">
+       <option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option>
+      </select>
+      <button id="agrandarClase" title="Pantalla completa" aria-label="Pantalla completa" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg></button>
+     </div>
+    </div>
+    <div id="espacio" hidden role="status"><strong>Tu turno.</strong> Probá diez dibujos. Volvé y tocá «Seguir» cuando estés lista.</div>
+   </section>
+   <dialog id="inmersiva" aria-label="Clase ampliada"></dialog>
+   <div class="debajo">
+    <label for="detener"><input type="checkbox" id="detener" checked> Hacer una pausa para dibujar a los 03:13</label>
+    <a id="leer" href="#guion">Leer la clase ↓</a>
+   </div>
+  </div>
+  <aside aria-label="Capítulos">
+   <div class="linea"><h2>El recorrido</h2><small id="parte">01 / 08</small></div>
+   <nav id="capitulos" aria-label="Ir a un capítulo"></nav>
+   <p>Usá las flechas del reproductor para leer sin movimiento, una frase por vez.</p>
+  </aside>
+ </div>
+ <details id="guion">
+  <summary>Leer la clase completa</summary>
+  <div id="texto"></div>
+ </details>
+ <div class="cierre">
+  <h2>¿Qué gesto <em>te llevás?</em></h2>
+  <div><p>Guardá dos números, una regla y una pregunta. Probá repetir el gesto con otro objeto.</p>
+   <a class="red bloc" href="../Diez-intentos.pdf" download>Descargar ficha para imprimir ↓</a>
+   <a class="simple" href="/laboratorio/#clases">Elegir otra clase ↗</a>
+  </div>
+ </div>
+</main>
+<footer>Laboratorio Klein <span>Clase gratuita · Sin registro.</span></footer>
+</body>
+</html>

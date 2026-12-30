@@ -3,7 +3,7 @@
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
 
 /Carolina-Klein-CV.pdf
   Cache-Control: no-store
@@ -14,3 +14,23 @@
   Cache-Control: no-store
   X-Robots-Tag: noindex
   Content-Disposition: attachment; filename="Carolina-Klein-Portfolio.pdf"
+
+/laboratorio/soportes/Una-idea-tres-soportes.pdf
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+  Content-Disposition: attachment; filename="Una-idea-tres-soportes.pdf"
+
+/laboratorio/clases/Diez-intentos.pdf
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+  Content-Disposition: attachment; filename="Diez-intentos.pdf"
+
+/laboratorio/clases/Tres-valores.pdf
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+  Content-Disposition: attachment; filename="Tres-valores.pdf"
+
+/laboratorio/clases/Tres-paginas.pdf
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+  Content-Disposition: attachment; filename="Tres-paginas.pdf"
